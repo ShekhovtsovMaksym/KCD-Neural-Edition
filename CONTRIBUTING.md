@@ -38,8 +38,8 @@ powershell -ExecutionPolicy Bypass -File tools\verify-portability.ps1
 5. Do not add binary files (`*.exe, *.dll, *.asi, *.7z, *.zip, *.bin, *.log, *.pdb`) to the repository.
    `verify-portability.ps1` fails if you do.
 6. Do not paste code from GPL/LGPL projects (OptiScaler, AMDNR components) into this MIT codebase.
-7. Do not add trigger-based Release publication to workflows. `release.yml` stays manual and read-only;
-   `publish-release.yml` stays manual with explicit `PUBLISH` confirmation.
+7. Do not add trigger-based Release publication to workflows. `release-preparation.yml` stays manual and read-only;
+   `publish-release-manual.yml` stays manual with explicit `PUBLISH` confirmation.
 8. Update documentation (`docs/`, `CHANGELOG.md`, `PROJECT_STATE.md`) in the same change when behaviour changes.
 
 ## Commit checklist

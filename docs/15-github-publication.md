@@ -26,9 +26,9 @@ backup archives. `tools/verify-portability.ps1`, `tools/verify-release.ps1`, `.g
 ## Workflows and Release policy
 
 - Push/PR to `main`: `build.yml` and `tests.yml` (read-only).
-- `release.yml` (manual only, read-only): build, test, publish and verify release candidates; uploads public candidate
+- `release-preparation.yml` (manual only, read-only): build, test, publish and verify release candidates; uploads public candidate
   files and internal test packs as workflow artifacts. It never creates a GitHub Release.
-- `publish-release.yml` (manual only, `contents: write`): requires an existing tag matching `v<KcdNeuralVersion>` and the
+- `publish-release-manual.yml` (manual only, `contents: write`): requires an existing tag matching `v<KcdNeuralVersion>` and the
   literal confirmation `PUBLISH`. It attaches only user-facing files: EXE, portable ZIP, SBOM, `SHA256SUMS.txt`,
   `RELEASE-NOTES.md`. Alpha/beta/rc versions are published as pre-releases. Internal AMD/NVIDIA test packs are never
   attached.

@@ -82,9 +82,9 @@ tools\check-environment.ps1
 
 - `build.yml`, `tests.yml`: push/PR to `main` — build with warnings as errors + portability check, and all 171 non-GUI
   tests. Hardware/GUI tests are never run on GitHub-hosted runners.
-- `release.yml`: **manual only** (`workflow_dispatch`), read-only permissions; builds, tests, publishes and verifies
+- `release-preparation.yml`: **manual only** (`workflow_dispatch`), read-only permissions; builds, tests, publishes and verifies
   artifacts, uploads public candidates and internal test packs as workflow artifacts. It never creates a Release.
-- `publish-release.yml`: **manual only** with explicit `PUBLISH` confirmation; publishes only EXE, portable ZIP, SBOM,
+- `publish-release-manual.yml`: **manual only** with explicit `PUBLISH` confirmation; publishes only EXE, portable ZIP, SBOM,
   SHA256SUMS.txt and RELEASE-NOTES.md (pre-release flag for alpha/beta/rc). Test packs are not attached publicly.
 - Do not add tag/push triggers that publish a Release automatically. Do not publish a public binary Release without the
   owner's explicit decision.

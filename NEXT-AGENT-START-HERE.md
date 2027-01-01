@@ -34,7 +34,7 @@ powershell -ExecutionPolicy Bypass -File tools\start-here.ps1
 `RuntimeVerified 8/8` through the alpha.2 installer (application code unchanged in alpha.3). AMD: integration and
 real-archive software tests passed (3,260 files install/verify/uninstall); physical RX 9070 re-test of this installer is
 pending via the AMD hardware test pack. NVIDIA DLSS 5 Neural Rendering is UNSUPPORTED and not offered. Frame Generation
-is always OFF. Public binary Release publication is not automatic: `publish-release.yml` is manual, confirmation-gated
+is always OFF. Public binary Release publication is not automatic: `publish-release-manual.yml` is manual, confirmation-gated
 and keeps alpha as pre-release; a draft Release must stay draft until the owner approves publication.
 
 ## Rules for continuing

@@ -13,8 +13,8 @@ version bump reflects the new source revision, reworked public documentation and
   problem), pull request template, `CODE_OF_CONDUCT.md`, Dependabot configuration, `.gitattributes`.
 - Public guides: `docs/DEVELOPMENT-SETUP.md`, `docs/BUILDING-FROM-SOURCE.md`, `docs/HARDWARE-TESTING.md`,
   `docs/AMD-SETUP.md`, `docs/NVIDIA-SETUP.md` and `tools/start-here.ps1` / `tools/start-here.cmd`.
-- Separate manual CI workflows: `release.yml` (release preparation, read-only, uploads artifacts) and
-  `publish-release.yml` (explicit, manually confirmed public Release publication, default pre-release for alpha).
+- Separate manual CI workflows: `release-preparation.yml` (release preparation, read-only, uploads artifacts) and
+  `publish-release-manual.yml` (explicit, manually confirmed public Release publication, default pre-release for alpha).
 - README (EN/RU/FR) rewritten for players with language switcher, honest compatibility matrix, setup, backup,
   troubleshooting and credits sections; original branding assets under `docs/branding/` and fresh screenshots
   without personal paths under `docs/screenshots/`.
@@ -122,7 +122,7 @@ independent audit; not a public stable release.
   common.
 - Release artifacts: single-file self-contained EXE, portable ZIP, AMD regression test pack, SBOM, `SHA256SUMS.txt`,
   `RELEASE-NOTES.md`.
-- GitHub Actions: `build.yml`, `tests.yml`, `release.yml`.
+- GitHub Actions: `build.yml`, `tests.yml`, `release-preparation.yml`.
 - Documentation: README (EN/RU/FR), THIRD-PARTY-NOTICES, CONTRIBUTING, SECURITY, AGENTS, 00-START-HERE, PROJECT_STATE,
   technical docs `docs/01…23`, license audit, distribution policy, dependencies.
 

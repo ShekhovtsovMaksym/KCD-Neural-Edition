@@ -6,7 +6,7 @@
 > remote creation and push are pending GitHub authentication - origin is configured, nothing has been pushed yet).
 > Status: public source tree + release artifacts prepared and verified from a clean local clone; GitHub remote,
 > GitHub Actions and Draft Release are **not yet created** (blocked on GitHub authentication). Binary Release
-> publication additionally requires the owner's explicit decision (manual `publish-release.yml` with `PUBLISH`).
+> publication additionally requires the owner's explicit decision (manual `publish-release-manual.yml` with `PUBLISH`).
 
 ## 1. Current stage - alpha.3
 
@@ -54,8 +54,8 @@ Frame Generation is OFF in every profile and rejected by validators/tests. Suppo
 
 - Public tree contains only own source, tests, scripts, catalogs, docs, licenses, original branding and screenshots.
 - Machine-specific reports, raw logs, reference installations and local backups stay outside Git (never commit them).
-- Workflows: `build.yml` and `tests.yml` run on push/PR; `release.yml` is manual read-only preparation;
-  `publish-release.yml` is manual with `PUBLISH` confirmation and is the only workflow with `contents: write`.
+- Workflows: `build.yml` and `tests.yml` run on push/PR; `release-preparation.yml` is manual read-only preparation;
+  `publish-release-manual.yml` is manual with `PUBLISH` confirmation and is the only workflow with `contents: write`.
 - No automatic publication on tag push. Do not create/publish a public binary Release without the owner's decision.
 
 ## 5. Next actions

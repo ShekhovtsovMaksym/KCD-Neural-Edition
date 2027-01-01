@@ -2,7 +2,7 @@ name: release-preparation
 
 # Builds and verifies the release artifacts without publishing anything.
 # Manual only (workflow_dispatch): no push, tag or pull request can trigger it.
-# Publishing a GitHub Release is a separate, explicit manual workflow (publish-release.yml).
+# Publishing a GitHub Release is a separate, explicit manual workflow (publish-release-manual.yml).
 on:
   workflow_dispatch:
 

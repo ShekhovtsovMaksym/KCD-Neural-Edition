@@ -34,8 +34,8 @@ Version: alpha.3 (0.1.0-alpha.3). Source of truth for license facts: [LICENSE-AU
 Enforcement: `tools/verify-release.ps1` checks every artifact and every nested ZIP entry against forbidden file names
 and text patterns (user paths, local drive paths, secrets), checks SHA256SUMS, SBOM and EXE version metadata;
 `tools/verify-portability.ps1` scans sources, scripts, catalogs, workflows, docs and the Git index; `.gitignore` excludes
-build outputs, artifacts, binaries, reference folders, logs and secrets. CI never publishes automatically: `release.yml`
-is a manual read-only preparation workflow, and `publish-release.yml` requires a manual dispatch, an existing matching
+build outputs, artifacts, binaries, reference folders, logs and secrets. CI never publishes automatically: `release-preparation.yml`
+is a manual read-only preparation workflow, and `publish-release-manual.yml` requires a manual dispatch, an existing matching
 tag and the literal `PUBLISH` confirmation.
 
 ## 3. User-provided components (model weights and optional local imports)

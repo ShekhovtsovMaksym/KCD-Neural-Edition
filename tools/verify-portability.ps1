@@ -68,8 +68,8 @@ $required = @(
     'resources\localization\en.json', 'resources\localization\ru.json', 'resources\localization\fr.json',
     'tools\build.ps1', 'tools\test.ps1', 'tools\publish.ps1', 'tools\start-here.ps1', 'tools\start-here.cmd',
     'tools\verify-release.ps1', 'tools\verify-portability.ps1',
-    '.github\workflows\build.yml', '.github\workflows\tests.yml', '.github\workflows\release.yml',
-    '.github\workflows\publish-release.yml', '.github\ISSUE_TEMPLATE\bug_report.yml',
+    '.github\workflows\build.yml', '.github\workflows\tests.yml', '.github\workflows\release-preparation.yml',
+    '.github\workflows\publish-release-manual.yml', '.github\ISSUE_TEMPLATE\bug_report.yml',
     '.github\ISSUE_TEMPLATE\feature_request.yml', '.github\ISSUE_TEMPLATE\compatibility_report.yml',
     '.github\ISSUE_TEMPLATE\installation_problem.yml', '.github\PULL_REQUEST_TEMPLATE.md',
     '.github\dependabot.yml', '.gitattributes', '.gitignore',
@@ -91,15 +91,15 @@ foreach ($jsonFile in @('manifests\components.json', 'profiles\catalog.json')) {
 Pass 'Manifests and profiles contain no absolute paths'
 
 # Workflows: no automatic release publication on push/tag and minimal permissions by default
-foreach ($wf in @('build.yml', 'tests.yml', 'release.yml', 'publish-release.yml')) {
+foreach ($wf in @('build.yml', 'tests.yml', 'release-preparation.yml', 'publish-release-manual.yml')) {
     $wfPath = Join-Path $root ('.github\workflows\' + $wf)
     if (-not (Test-Path $wfPath)) { continue }
     $wfText = [IO.File]::ReadAllText($wfPath)
-    if ($wf -ne 'publish-release.yml' -and $wfText -match '(?m)^\s*contents:\s*write') { Fail "$wf requests contents: write" }
-    if ($wf -eq 'release.yml' -and $wfText -match '(?m)^\s*(push|pull_request|tags):') { Fail 'release.yml must be manual (workflow_dispatch) only' }
-    if ($wf -eq 'publish-release.yml') {
-        if ($wfText -match '(?m)^\s*push:') { Fail 'publish-release.yml must not trigger on push or tags' }
-        if ($wfText -notmatch "confirm_publish == 'PUBLISH'") { Fail 'publish-release.yml is missing explicit confirmation guard' }
+    if ($wf -ne 'publish-release-manual.yml' -and $wfText -match '(?m)^\s*contents:\s*write') { Fail "$wf requests contents: write" }
+    if ($wf -eq 'release-preparation.yml' -and $wfText -match '(?m)^\s*(push|pull_request|tags):') { Fail 'release-preparation.yml must be manual (workflow_dispatch) only' }
+    if ($wf -eq 'publish-release-manual.yml') {
+        if ($wfText -match '(?m)^\s*push:') { Fail 'publish-release-manual.yml must not trigger on push or tags' }
+        if ($wfText -notmatch "confirm_publish == 'PUBLISH'") { Fail 'publish-release-manual.yml is missing explicit confirmation guard' }
     }
 }
 Pass 'Workflows use minimal permissions and no automatic Release publication'

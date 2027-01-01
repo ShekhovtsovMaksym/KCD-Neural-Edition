@@ -58,8 +58,8 @@ reference installations; `verify-release.ps1` enforces this.
 |---|---|---|---|
 | `build.yml` | push/PR to `main`, manual | `contents: read` | environment check, portability check, restore, Release build with `-warnaserror` |
 | `tests.yml` | push/PR to `main`, manual | `contents: read` | restore, `tools/test.ps1` (171 non-GUI tests), uploads TRX and NuGet inventory |
-| `release.yml` | **manual only** (`workflow_dispatch`) | `contents: read` | portability, tests, publish, verify-release; uploads public candidate files and internal test packs as workflow artifacts; never creates a Release |
-| `publish-release.yml` | **manual only** with required `tag` and `PUBLISH` confirmation | `contents: write` (publish job only) | checks tag == `v<KcdNeuralVersion>`, verifies portability/tests/publish/verify, then `gh release create` with EXE, portable ZIP, SBOM, SHA256SUMS.txt, RELEASE-NOTES.md; alpha/beta/rc marked `--prerelease` |
+| `release-preparation.yml` | **manual only** (`workflow_dispatch`) | `contents: read` | portability, tests, publish, verify-release; uploads public candidate files and internal test packs as workflow artifacts; never creates a Release |
+| `publish-release-manual.yml` | **manual only** with required `tag` and `PUBLISH` confirmation | `contents: write` (publish job only) | checks tag == `v<KcdNeuralVersion>`, verifies portability/tests/publish/verify, then `gh release create` with EXE, portable ZIP, SBOM, SHA256SUMS.txt, RELEASE-NOTES.md; alpha/beta/rc marked `--prerelease` |
 
 - No secrets are stored; the only token is the automatic `GITHUB_TOKEN` scoped to the publish job.
 - Pull requests never receive write permissions or release access.
