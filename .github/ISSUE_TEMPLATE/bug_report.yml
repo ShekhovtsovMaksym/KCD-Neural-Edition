@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a problem with KCD Neural Edition (crash, wrong behaviour, diagnostics mismatch)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve KCD Neural Edition. Please do **not** attach game executables/DLLs,
+        third-party component archives, neural network weights, saves, or unredacted logs/diagnostic archives.
+        Export only the sanitized diagnostic ZIP from the app (`Diagnostics -> Export Diagnostic Report` or
+        `KcdNeuralEdition.exe --diagnose --output report.zip`).
+  - type: input
+    id: app_version
+    attributes:
+      label: Application version
+      description: Shown in the app sidebar or via `KcdNeuralEdition.exe --version`
+      placeholder: "0.1.0-alpha.3"
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version and platform
+      description: For example 1.9.8 on Steam (GOG / Epic if applicable)
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model
+      placeholder: "NVIDIA GeForce RTX 3070 8 GB / AMD Radeon RX 9070 16 GB"
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: Graphics driver version
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2 (22631) x64"
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: Selected profile
+      placeholder: "nvidia-quality / amd-quality / amd-fsr-only ..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch the app
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I attached only sanitized information (no game files, weights, saves, personal paths or secrets).
+          required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostic report (optional)
+      description: Paste relevant excerpts or drag the sanitized diagnostic ZIP exported by the app.

@@ -1,0 +1,66 @@
+name: release-preparation
+
+# Builds and verifies the release artifacts without publishing anything.
+# Manual only (workflow_dispatch): no push, tag or pull request can trigger it.
+# Publishing a GitHub Release is a separate, explicit manual workflow (publish-release.yml).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-preparation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK 10 (LTS)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Verify portability
+        shell: pwsh
+        run: ./tools/verify-portability.ps1
+
+      - name: Run all automated non-GUI tests
+        shell: pwsh
+        run: ./tools/test.ps1 -Configuration Release
+
+      - name: Publish artifacts (single-file EXE, portable ZIP, test packs, SBOM, SHA256SUMS)
+        shell: pwsh
+        run: ./tools/publish.ps1 -SkipTests
+
+      - name: Verify release contents
+        shell: pwsh
+        run: ./tools/verify-release.ps1
+
+      - name: Upload public release candidate files
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate
+          path: |
+            artifacts/KCD-Neural-Edition-v*-win-x64.exe
+            artifacts/KCD-Neural-Edition-v*-portable.zip
+            artifacts/KCD-Neural-Edition-v*-sbom.json
+            artifacts/SHA256SUMS.txt
+            artifacts/RELEASE-NOTES.md
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload internal hardware test packs
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardware-test-packs
+          path: |
+            artifacts/KCD-Neural-Edition-v*-amd-test.zip
+            artifacts/KCD-Neural-Edition-v*-nvidia-test.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a feature or improvement for KCD Neural Edition
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep requests honest and within the project's scope: installer/manager for existing graphics
+        integrations on Kingdom Come: Deliverance (2018). Frame Generation stays OFF by policy; cracked,
+        modified or unclear-licence components are not accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: input
+    id: hardware
+    attributes:
+      label: Relevant hardware / game platform (optional)
+      placeholder: "RTX 4070, Steam 1.9.8"
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This request does not ask to bundle third-party binaries, neural weights, game files or to enable Frame Generation.
+          required: true

@@ -1,0 +1,86 @@
+name: publish-release
+
+# Explicit public GitHub Release publication.
+# This workflow is NEVER triggered by push, pull request or tag. A maintainer must start it manually,
+# type PUBLISH in the confirmation input and provide an existing tag that matches Directory.Build.props.
+# It publishes only user-facing files: EXE, portable ZIP, SBOM, SHA256SUMS.txt and RELEASE-NOTES.md.
+# Internal AMD/NVIDIA hardware test packs are intentionally not attached to the public Release.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing git tag to publish (must equal v<KcdNeuralVersion>)'
+        required: true
+        type: string
+      confirm_publish:
+        description: 'Type PUBLISH to confirm public GitHub Release publication'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_publish == 'PUBLISH' }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout tagged revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+
+      - name: Setup .NET SDK 10 (LTS)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolve and check version/tag match
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content -LiteralPath Directory.Build.props -Raw -Encoding UTF8
+          $version = [string]$props.Project.PropertyGroup.KcdNeuralVersion
+          if ([string]::IsNullOrWhiteSpace($version)) { throw 'KcdNeuralVersion is missing' }
+          if ("${{ inputs.tag }}" -ne "v$version") { throw "Tag ${{ inputs.tag }} does not match KcdNeuralVersion $version" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Verify portability
+        shell: pwsh
+        run: ./tools/verify-portability.ps1
+
+      - name: Run all automated non-GUI tests
+        shell: pwsh
+        run: ./tools/test.ps1 -Configuration Release
+
+      - name: Publish artifacts
+        shell: pwsh
+        run: ./tools/publish.ps1 -SkipTests
+
+      - name: Verify release contents
+        shell: pwsh
+        run: ./tools/verify-release.ps1
+
+      - name: Create GitHub Release (pre-release flag for alpha/beta/rc)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $tag = "${{ inputs.tag }}"
+          $files = @(
+            "artifacts/KCD-Neural-Edition-v$version-win-x64.exe",
+            "artifacts/KCD-Neural-Edition-v$version-portable.zip",
+            "artifacts/KCD-Neural-Edition-v$version-sbom.json",
+            "artifacts/SHA256SUMS.txt",
+            "artifacts/RELEASE-NOTES.md"
+          )
+          $extra = @()
+          if ($version -match '(?i)(alpha|beta|preview|rc)') { $extra += '--prerelease' }
+          if ($version -match '(?i)(alpha|beta|rc)') { $extra += '--latest=false' }
+          gh release create $tag @files --title "KCD Neural Edition $tag" --notes-file "artifacts/RELEASE-NOTES.md" @extra
+          if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }

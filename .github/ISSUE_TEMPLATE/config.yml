@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation and troubleshooting
+    url: https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/blob/main/README.md#troubleshooting
+    about: Check the README troubleshooting table and docs/ before opening an issue.
+  - name: Security vulnerability
+    url: https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/security/advisories/new
+    about: Please report security problems privately, not as a public issue.

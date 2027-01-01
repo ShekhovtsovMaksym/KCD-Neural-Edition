@@ -1,0 +1,72 @@
+name: Installation problem
+description: Report a problem during install, repair, restore, uninstall or download
+title: "[Install]: "
+labels: ["installation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do **not** attach game executables/DLLs, component archives, neural weights, saves or unredacted logs.
+        A sanitized diagnostic ZIP from `KcdNeuralEdition.exe --diagnose --output report.zip` is usually enough.
+  - type: input
+    id: app_version
+    attributes:
+      label: Application version
+    validations:
+      required: true
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Operation
+      options:
+        - Quick Install
+        - Installation Wizard / custom profile
+        - Repair
+        - Restore backup / uninstall
+        - Component download or local archive import
+        - Neural model import
+        - Update check
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: Profile / backend
+      placeholder: "nvidia-quality / amd-quality / amd-fsr-only ..."
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver version
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game platform and version
+      placeholder: "Steam 1.9.8"
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Exact error message shown by the app or CLI
+      description: Remove personal paths/usernames before pasting.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before reporting
+      options:
+        - label: I tried the documented troubleshooting steps and `--install --dry-run`.
+          required: false
+        - label: I did not include game files, third-party binaries, weights, saves, personal paths or secrets.
+          required: true
