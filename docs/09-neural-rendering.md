@@ -109,6 +109,12 @@ Target pipeline:
 - Earlier private RX 9070 reference measurements (main menu; raw evidence is not part of this repository)
 
 
+> **Alpha.3 update (checked 2027-01-01):** DLSS 5 Neural Rendering remains officially RTX 50-only (RTX 40 is "planned",
+> no date). Community RTX 40/RTX 50 mods exist but rely on leaked or patched proprietary NVIDIA `nvngx_dlssnr.dll`
+> binaries/weights from unofficial sources, target DX12 games, and are not compatible with KCD1 DX11 / KCDDLSS 2.0.6
+> (which is DLSS Super Resolution/DLAA only). They are **not integrated** for legal and verification reasons — see
+> `docs/NVIDIA-NEURAL-RENDERING-RESEARCH.md` §6.1 and `docs/LICENSE-AUDIT.md`.
+>
 > **Alpha.2 update:** this file summarizes the official-support position. The alpha.2 re-research (including independent
 > Ampere reimplementations such as `lmxxf/DLSS5-RTX-3080-laptop`, OptiScaler/AMDNR forks and licensing analysis) is in
 > `docs/NVIDIA-NEURAL-RENDERING-RESEARCH.md`. Conclusion for integration on RTX 3070 in this project is still

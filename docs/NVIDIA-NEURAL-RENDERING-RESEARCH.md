@@ -79,6 +79,29 @@ Desired pipeline: `CryEngine (DX11) → internal render resolution → Neural Re
 - independent RTX 3070 test evidence in KCD showing Before-Upscaling single pass, VRAM usage, stability and no fallback;
 - explicit licence review allowing the packaging mode used by this MIT project.
 
+## 6.1 Re-check 2027-01-01: DLSS 5 NR on RTX 50 and RTX 40
+
+- **Official support unchanged:** NVIDIA's DLSS supported-hardware table still marks DLSS 3D-Guided Neural Rendering
+  (DLSS 5) only for GeForce RTX 50 series (plus RTX Spark / GeForce NOW). RTX 40 is **not** officially supported;
+  NVIDIA says official RTX 40 support is planned after RTX 50 optimisation, with no release date. RTX 30/20 are not
+  supported.
+- **Community RTX 40 mods exist, but are not a lawful integration path:** they rely on a leaked `nvngx_dlssnr.dll`
+  (e.g. from NBA 2K27, 310.9.16) patched for Ada, or similar modified NVIDIA binaries/weights distributed outside
+  official GitHub releases (third-party file hosts / Discord). Typical projects: DLSS 5 Autopilot, M0 Mod Menu,
+  RTX Remix/Uncle Burrito patches, OptiScaler-DLSSNR forks. They target DX12 games with DLSS/FSR, modify NVIDIA's
+  proprietary binary and have no licence permission from NVIDIA.
+- **RTX 50 does not automatically mean KCD1 support:** DLSS 5 NR is integrated by game developers through NVIDIA's SDK
+  in supported DX12 titles. Kingdom Come: Deliverance (2018) is a DX11 game with KCDDLSS, and KCDDLSS 2.0.6 (latest
+  upstream, 2026-12-30) remains DLSS Super Resolution / DLAA only (fixes only; no NR support). The public NVIDIA/DLSS
+  GitHub release v310.9.16 ships only the DLSS Super Resolution SDK demo (`ngx_dlss_demo_windows.zip` contains
+  `nvngx_dlss.dll`), not `nvngx_dlssnr.dll` or its proprietary weights.
+- **Decision for alpha.3:** DLSS 5 Neural Rendering is **not integrated** for any GPU (RTX 50, RTX 40, RTX 30 or RTX 20).
+  Adding it would require leaked/modified proprietary NVIDIA files from unofficial sources, breach NVIDIA RTX SDK
+  licence restrictions, and could not be tested or labelled honestly on this project's hardware. `nvidia-dlssnr` stays
+  `ManualAcquisitionRequired` with no URL and `nvidia-nr-experimental` stays non-installable. Revisit only if NVIDIA
+  publicly releases the DLSS 5 NR runtime/SDK with clear redistribution and download terms and a supported DX11 route
+  for KCD1 exists.
+
 ## 7. References
 
 - NVIDIA/DLSS — https://github.com/NVIDIA/DLSS (v310.9.16, 2026-10-16)
