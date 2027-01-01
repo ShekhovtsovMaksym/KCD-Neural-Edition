@@ -1,0 +1,77 @@
+<UserControl x:Class="KcdNeuralEdition.App.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:KcdNeuralEdition.App.Services">
+  <StackPanel>
+    <Grid Margin="0,0,0,14">
+      <StackPanel>
+        <TextBlock Text="{loc:Loc diagnostics.title}" Style="{StaticResource H1Style}"/>
+        <TextBlock Text="{Binding Subtitle}" Style="{StaticResource MutedStyle}" FontSize="13"/>
+      </StackPanel>
+    </Grid>
+
+    <WrapPanel Margin="0,0,0,12">
+      <Button Command="{Binding RunChecksCommand}" Style="{StaticResource PrimaryButton}" Content="{loc:Loc diagnostics.runChecks}" Margin="0,0,10,6" AutomationProperties.AutomationId="RunChecksButton"/>
+      <Button Command="{Binding ExportCommand}" Style="{StaticResource SecondaryButton}" Content="{loc:Loc diagnostics.export}" Margin="0,0,10,6" AutomationProperties.AutomationId="ExportDiagnosticsButton"/>
+      <Button Command="{Binding OpenLogsCommand}" Style="{StaticResource SecondaryButton}" Content="{loc:Loc diagnostics.openLogs}" Margin="0,0,10,6" AutomationProperties.AutomationId="OpenLogsButton"/>
+    </WrapPanel>
+
+    <TextBlock Text="{Binding Summary}" Foreground="{StaticResource GoldBrush}" FontWeight="SemiBold" Margin="0,0,0,10" AutomationProperties.AutomationId="DiagnosticsSummary"/>
+
+    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12" Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
+      <StackPanel>
+        <TextBlock Text="{loc:Loc diagnostics.runChecks}" Style="{StaticResource H3Style}" AutomationProperties.AutomationId="DiagnosticsReportHeading"/>
+        <ItemsControl ItemsSource="{Binding Checks}" AutomationProperties.AutomationId="DiagnosticsChecks">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Marker}" Foreground="{StaticResource GoldBrush}" FontWeight="Bold"/>
+                <TextBlock Grid.Column="1" Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5"/>
+                <TextBlock Grid.Column="2" Text="{Binding Detail}" Style="{StaticResource ValueStyle}" FontSize="12.5"/>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+
+    <Grid Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <TextBlock Text="{loc:Loc diagnostics.lastRun}" Style="{StaticResource H3Style}"/>
+          <StackPanel Margin="0,0,0,10">
+            <TextBlock Text="{loc:Loc diagnostics.backend}" Style="{StaticResource LabelStyle}"/>
+            <TextBlock Text="{Binding ActiveBackend}" Style="{StaticResource ValueStyle}" FontWeight="SemiBold" Margin="0,0,0,6" AutomationProperties.AutomationId="ActiveBackendValue"/>
+            <TextBlock Text="{loc:Loc diagnostics.fallback}" Style="{StaticResource LabelStyle}"/>
+            <TextBlock Text="{Binding FallbackText}" Style="{StaticResource ValueStyle}" AutomationProperties.AutomationId="FallbackValue"/>
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding RunDetails}" AutomationProperties.AutomationId="RunDetails">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{Binding Key}" Style="{StaticResource MutedStyle}" FontSize="11.5" Margin="0,0,8,0"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Value}" Style="{StaticResource ValueStyle}" FontSize="12" LineHeight="18"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <TextBlock Text="{loc:Loc diagnostics.notes}" Style="{StaticResource H3Style}"/>
+          <Border Style="{StaticResource SubCardStyle}" Margin="0,4,0,0">
+            <TextBlock Style="{StaticResource MutedStyle}" LineHeight="19" FontSize="11.5" Text="{loc:Loc diagnostics.notesBody}"/>
+          </Border>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Style="{StaticResource SubCardStyle}" Visibility="{Binding NoReport, Converter={StaticResource BoolToVis}}">
+      <TextBlock Style="{StaticResource MutedStyle}" Text="{loc:Loc diagnostics.noLogs}"/>
+    </Border>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,95 @@
+<Window x:Class="KcdNeuralEdition.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:KcdNeuralEdition.App.Services"
+        Title="{loc:Loc app.title}" Height="800" Width="1360" MinHeight="600" MinWidth="980"
+        Background="{StaticResource BgBrush}" WindowStartupLocation="CenterScreen" Icon="Assets/app.ico"
+        FontFamily="{StaticResource UiFont}" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="228"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Sidebar -->
+    <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="18,22,12,18">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="38" Height="38" CornerRadius="9" Background="{StaticResource GoldBrush}">
+              <TextBlock Text="K" Foreground="#14161A" FontWeight="Bold" FontSize="21" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="{loc:Loc app.title}" FontSize="14.5" FontWeight="SemiBold"/>
+              <TextBlock Text="{loc:Loc app.tagline}" Style="{StaticResource MutedStyle}" FontSize="11"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="20,0,14,16">
+          <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,0,0,10"/>
+          <TextBlock Text="{Binding VersionText}" Style="{StaticResource MutedStyle}" AutomationProperties.AutomationId="VersionText"/>
+          <TextBlock Text="{loc:Loc app.frameGenerationOff}" Style="{StaticResource MutedStyle}" FontSize="11" Margin="0,2,0,0"/>
+        </StackPanel>
+        <StackPanel Margin="10,4,10,0">
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.dashboard}" AutomationProperties.AutomationId="NavDashboard" Command="{Binding NavigateCommand}" CommandParameter="dashboard" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=dashboard, Mode=OneWay}"/>
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.install}" AutomationProperties.AutomationId="NavInstall" Command="{Binding NavigateCommand}" CommandParameter="install" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=install, Mode=OneWay}"/>
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.profiles}" AutomationProperties.AutomationId="NavProfiles" Command="{Binding NavigateCommand}" CommandParameter="profiles" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=profiles, Mode=OneWay}"/>
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.components}" AutomationProperties.AutomationId="NavComponents" Command="{Binding NavigateCommand}" CommandParameter="components" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=components, Mode=OneWay}"/>
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.diagnostics}" AutomationProperties.AutomationId="NavDiagnostics" Command="{Binding NavigateCommand}" CommandParameter="diagnostics" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=diagnostics, Mode=OneWay}"/>
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.backup}" AutomationProperties.AutomationId="NavBackup" Command="{Binding NavigateCommand}" CommandParameter="backup" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=backup, Mode=OneWay}"/>
+          <RadioButton GroupName="Nav" Style="{StaticResource NavRadioStyle}" Content="{loc:Loc nav.settings}" AutomationProperties.AutomationId="NavSettings" Command="{Binding NavigateCommand}" CommandParameter="settings" IsChecked="{Binding ActiveNav, Converter={StaticResource EqualsBool}, ConverterParameter=settings, Mode=OneWay}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Content -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,20,28,14" Focusable="False">
+        <ContentPresenter Content="{Binding CurrentViewModel}"/>
+      </ScrollViewer>
+
+      <!-- Technical log -->
+      <Border Grid.Row="1" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Visibility="{Binding ShowLog, Converter={StaticResource BoolToVis}}">
+        <DockPanel Height="112">
+          <DockPanel DockPanel.Dock="Top" Margin="18,6,14,0" LastChildFill="False">
+            <TextBlock Text="{loc:Loc log.title}" Style="{StaticResource LabelStyle}" VerticalAlignment="Center" DockPanel.Dock="Left" Margin="0,0,12,0"/>
+            <Button Command="{Binding ClearLogCommand}" Style="{StaticResource SmallButton}" DockPanel.Dock="Left" Padding="9,2" MinHeight="21" FontSize="11" Content="{loc:Loc log.clear}" AutomationProperties.AutomationId="LogClearButton"/>
+          </DockPanel>
+          <ListBox ItemsSource="{Binding LogLines}" Background="Transparent" BorderThickness="0" Margin="16,2,10,8" AutomationProperties.AutomationId="LogList"
+                   FontFamily="Consolas" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- Status bar -->
+      <Border Grid.Row="2" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="18,6">
+        <DockPanel>
+          <Button Command="{Binding ToggleLogCommand}" Style="{StaticResource SmallButton}" DockPanel.Dock="Right" Padding="9,2" MinHeight="22" FontSize="11" Content="{loc:Loc log.toggle}" AutomationProperties.AutomationId="LogToggleButton"/>
+          <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource MutedStyle}" VerticalAlignment="Center" AutomationProperties.AutomationId="StatusMessage"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

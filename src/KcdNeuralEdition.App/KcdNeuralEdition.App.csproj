@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Console subsystem so that CLI commands (detect, status, install, ...) work synchronously from cmd, PowerShell and CI.
+         In GUI mode the console window is hidden immediately (see Program.Main). -->
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KcdNeuralEdition.App</RootNamespace>
+    <AssemblyName>KcdNeuralEdition</AssemblyName>
+    <ApplicationIcon>..\..\resources\icons\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>KcdNeuralEdition.App.Program</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KcdNeuralEdition.Core\KcdNeuralEdition.Core.csproj" />
+    <ProjectReference Include="..\KcdNeuralEdition.Diagnostics\KcdNeuralEdition.Diagnostics.csproj" />
+    <ProjectReference Include="..\KcdNeuralEdition.Infrastructure\KcdNeuralEdition.Infrastructure.csproj" />
+    <ProjectReference Include="..\KcdNeuralEdition.Cli\KcdNeuralEdition.Cli.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Resource Include="..\..\resources\icons\app.ico" Link="Assets\app.ico" />
+  </ItemGroup>
+</Project>

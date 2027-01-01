@@ -1,0 +1,74 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+ui-test-results/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+*.user
+*.suo
+*.userprefs
+.vs/
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local runtime data (never commit)
+data/
+*.tmp
+*.part
+*.bak
+*.log
+*.dmp
+*.mdmp
+
+# Reference installations, game binaries, third-party payloads, weights (must never be committed)
+AMD-Reference/
+NVIDIA-Reference/
+KCD-Development/
+*.exe
+*.dll
+*.asi
+*.7z
+*.zip
+*.rar
+*.bin
+*.pak
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.engine
+*.pdb
+*.sav
+*.pfx
+*.key
+
+# Keep own scripts/configs/flag files that match the binary patterns above
+!tools/**/*.ps1
+!tools/**/*.cmd
+!packaging/**/*.cmd
+!docs/**/*.png
+!resources/icons/*.png
+
+# Secrets and personal files
+.env
+.env.*
+*.secret
+secrets/
+credentials*.json
+appsettings.*.local.json
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local AI/agent working folders
+.opencode/
+.cursor/
+.claude/

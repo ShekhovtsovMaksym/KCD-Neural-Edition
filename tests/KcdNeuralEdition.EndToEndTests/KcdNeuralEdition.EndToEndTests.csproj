@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>KcdNeuralEdition.EndToEndTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KcdNeuralEdition.Core\KcdNeuralEdition.Core.csproj" />
+    <ProjectReference Include="..\..\src\KcdNeuralEdition.Diagnostics\KcdNeuralEdition.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\src\KcdNeuralEdition.Infrastructure\KcdNeuralEdition.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\KcdNeuralEdition.Cli\KcdNeuralEdition.Cli.csproj" />
+  </ItemGroup>
+</Project>

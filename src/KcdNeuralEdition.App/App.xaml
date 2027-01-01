@@ -1,0 +1,29 @@
+<Application x:Class="KcdNeuralEdition.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:KcdNeuralEdition.App.ViewModels"
+             xmlns:views="clr-namespace:KcdNeuralEdition.App.Views"
+             xmlns:conv="clr-namespace:KcdNeuralEdition.App.Converters"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/Theme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+      <conv:InverseBoolConverter x:Key="InverseBool"/>
+      <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis"/>
+      <conv:NullToVisibilityConverter x:Key="NullToVis"/>
+      <conv:NotNullToVisibilityConverter x:Key="NotNullToVis"/>
+      <conv:EqualsToBoolConverter x:Key="EqualsBool"/>
+
+      <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:WizardViewModel}"><views:WizardView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:ProfilesViewModel}"><views:ProfilesView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:ComponentsViewModel}"><views:ComponentsView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}"><views:DiagnosticsView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:BackupViewModel}"><views:BackupView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView/></DataTemplate>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

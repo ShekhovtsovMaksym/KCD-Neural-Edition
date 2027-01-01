@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>KcdNeuralEdition.Core</RootNamespace>
+    <AssemblyName>KcdNeuralEdition.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\profiles\catalog.json" LogicalName="KcdNeuralEdition.Resources.catalog.json" />
+    <EmbeddedResource Include="..\..\manifests\components.json" LogicalName="KcdNeuralEdition.Resources.components.json" />
+    <EmbeddedResource Include="..\..\resources\localization\*.json" LogicalName="KcdNeuralEdition.Resources.localization.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="GenerateAppVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <_AppVersionFile>$(IntermediateOutputPath)Generated\AppInfo.Version.g.cs</_AppVersionFile>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)Generated" />
+    <WriteLinesToFile File="$(_AppVersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="// &lt;auto-generated /&gt; generated from KcdNeuralVersion in Directory.Build.props; namespace KcdNeuralEdition.Core%3B; public static partial class AppInfo; {;     public const string Version = &quot;$(KcdNeuralVersion)&quot;%3B;     public const string ReleaseTag = &quot;v$(KcdNeuralVersion)&quot;%3B; }" />
+    <ItemGroup>
+      <Compile Include="$(_AppVersionFile)" />
+    </ItemGroup>
+  </Target>
+</Project>
