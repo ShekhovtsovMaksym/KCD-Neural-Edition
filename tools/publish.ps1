@@ -36,8 +36,8 @@ if (-not $SkipTests) {
 
 $appProj = Join-Path $root 'src\KcdNeuralEdition.App\KcdNeuralEdition.App.csproj'
 Invoke-Dotnet publish $appProj -c Release -r win-x64 --self-contained true -o $publishDir `
-    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
-    -p:DebugType=none -p:DebugSymbols=false -p:PublishReadyToRun=false -p:SatelliteResourceLanguages=en -nologo --verbosity minimal
+    '-p:PublishSingleFile=true' '-p:IncludeNativeLibrariesForSelfExtract=true' '-p:EnableCompressionInSingleFile=true' `
+    '-p:DebugType=none' '-p:DebugSymbols=false' '-p:PublishReadyToRun=false' '-p:SatelliteResourceLanguages=en' -nologo --verbosity minimal
 
 $exeSource = Join-Path $publishDir 'KcdNeuralEdition.exe'
 if (-not (Test-Path $exeSource)) { throw "Published EXE not found: $exeSource" }
