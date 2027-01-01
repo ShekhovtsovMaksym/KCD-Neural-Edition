@@ -5,7 +5,9 @@ License (see `LICENSE`). It integrates with, downloads on request, or documents 
 **No third-party binaries, model weights or game files are stored in this repository or bundled into its public
 release artifacts.** The only third-party code compiled into the application EXE is SharpCompress (MIT) and the .NET
 Runtime (MIT). The detailed audit and open legal questions are in `docs/LICENSE-AUDIT.md`; distribution rules are in
-`docs/DISTRIBUTION-POLICY.md`.
+`docs/DISTRIBUTION-POLICY.md`. Every component is pinned to a tested version (`redistributable: false`, download-only or
+user-provided). Upstream may have newer releases (for example KCDDLSS 2.0.6 or AMDNR `v0.3.5.8-Final`); they are not
+adopted automatically — see `docs/LICENSE-AUDIT.md` and `docs/16-maintenance.md`.
 
 ## Bundled inside the application EXE
 

@@ -8,10 +8,10 @@ exits non-zero on any failure. Tests never need an installed game, a GPU, the in
 
 | Suite | Tests | Passed | Failed |
 |---|---|---|---|
-| `KcdNeuralEdition.UnitTests` | 130 | 130 | 0 |
+| `KcdNeuralEdition.UnitTests` | 131 | 131 | 0 |
 | `KcdNeuralEdition.IntegrationTests` | 33 | 33 | 0 |
 | `KcdNeuralEdition.EndToEndTests` | 7 | 7 | 0 |
-| **Non-GUI total** | **170** | **170** | **0** |
+| **Non-GUI total** | **171** | **171** | **0** |
 | `KcdNeuralEdition.UiTests` (FlaUI, when prerequisites exist) | 9 | 9 | 0 |
 
 The same suites run on GitHub Actions `windows-latest` (`tests.yml`). The 9 GUI tests are never run on hosted runners.
@@ -82,10 +82,10 @@ not part of the repository.
 
 | Suite | Count | Notes |
 |---|---|---|
-| Unit | 130 | +45 alpha.2 regressions (paths, archive safety, downloader, updates, user profiles, version source, exclusions) |
+| Unit | 131 | +45 alpha.2 regressions + 1 alpha.3 license-policy test (all components non-redistributable, official-repository download URLs only) |
 | Integration | 33 | +8 (stale logs, recovery, rollback safety, restore snapshot, custom overrides, user profile install, junction refusal) |
 | EndToEnd | 7 | +1 CLI update check/skip |
-| **Non-GUI total** | **170** | 0 failed, 0 skipped |
+| **Non-GUI total** | **171** | 0 failed, 0 skipped |
 | GUI (FlaUI/UIA3) | 9 | `tools/test-ui.ps1`; real published/built EXE process; isolated fixture game/archive; skip gracefully without prerequisites |
 
 UI tests run in an isolated `KCDNE_DATA_DIR` with an isolated fixture Steam library (copies of real 1.9.8 exe/dll +

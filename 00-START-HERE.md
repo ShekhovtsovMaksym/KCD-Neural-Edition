@@ -31,7 +31,7 @@ Read in this order: `AGENTS.md` → `PROJECT_STATE.md` → `NEXT-AGENT-START-HER
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # environment + portability + build + tests
 powershell -ExecutionPolicy Bypass -File tools\build.ps1
-powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 170 non-GUI tests, no game/GPU/internet needed
+powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 171 non-GUI tests, no game/GPU/internet needed
 powershell -ExecutionPolicy Bypass -File tools\test-ui.ps1         # 9 FlaUI GUI tests (when prerequisites exist)
 powershell -ExecutionPolicy Bypass -File tools\publish.ps1         # EXE + portable + test packs + SBOM + SHA256SUMS
 powershell -ExecutionPolicy Bypass -File tools\verify-release.ps1
@@ -63,7 +63,7 @@ names, SBOM, docs checks). Do not hardcode versions in code/scripts.
 
 - Application code is unchanged since alpha.2; alpha.3 is the public-repository release with reworked documentation,
   CI hardening, original branding and fresh screenshots.
-- 170 non-GUI tests cover the engine; 9 FlaUI GUI tests cover the real application process when the required fixture
+- 171 non-GUI tests cover the engine; 9 FlaUI GUI tests cover the real application process when the required fixture
   archive/game binaries are available.
 - Physical AMD RX 9070 re-testing of this installer remains pending and is tracked honestly in `PROJECT_STATE.md`.
 - Public binary Release publication requires the owner's explicit decision; the release workflow never publishes

@@ -346,13 +346,13 @@ GPU, CPU, разрешения и настроек. Игровые бенчма�
 ## Сборка из исходников
 
 Требования: Windows x64, .NET 10 SDK и по желанию Git. Visual Studio, права администратора и установленная игра для
-сборки и 170 автоматических non-GUI тестов не нужны. GUI-тесты (FlaUI) дополнительно требуют рабочий стол, реальные
+сборки и 171 автоматических non-GUI тестов не нужны. GUI-тесты (FlaUI) дополнительно требуют рабочий стол, реальные
 бинарники игры 1.9.8 для изолированной копии-фикстуры и закэшированный официальный архив `KCDDLSS-2.0.5.7z`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # окружение, сборка, тесты, следующие шаги
 powershell -ExecutionPolicy Bypass -File tools\build.ps1
-powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 170 non-GUI тестов
+powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 171 non-GUI тестов
 powershell -ExecutionPolicy Bypass -File tools\test-ui.ps1         # 9 GUI-тестов (при наличии предпосылок)
 powershell -ExecutionPolicy Bypass -File tools\publish.ps1         # EXE, portable ZIP, тест-паки, SBOM, SHA256SUMS
 powershell -ExecutionPolicy Bypass -File tools\verify-release.ps1

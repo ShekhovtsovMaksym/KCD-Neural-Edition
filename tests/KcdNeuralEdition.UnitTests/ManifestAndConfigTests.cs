@@ -35,6 +35,38 @@ public class ManifestAndConfigTests
         Assert.False(nr.Redistributable);
     }
 
+    [Fact]
+    public void EmbeddedComponentManifest_ThirdPartyComponents_AreNeverRedistributable_AndDownloadOnlyFromOfficialRepository()
+    {
+        var catalog = ComponentCatalog.LoadEmbedded();
+        Assert.NotEmpty(catalog.Components);
+        foreach (var c in catalog.Components)
+        {
+            Assert.False(c.Redistributable, $"{c.Id} must not be redistributable by KCD Neural Edition");
+            Assert.False(string.IsNullOrWhiteSpace(c.License), $"{c.Id} needs a license description");
+            Assert.True(Uri.TryCreate(c.ProjectUrl, UriKind.Absolute, out var projectUri) && projectUri.Scheme == "https", $"{c.Id} needs an https projectUrl");
+            if (c.AcquisitionMethod == AcquisitionMethod.OfficialDownload)
+            {
+                Assert.False(string.IsNullOrWhiteSpace(c.LicenseUrl), $"{c.Id} needs a licenseUrl");
+                Assert.True(Uri.TryCreate(c.DownloadUrl, UriKind.Absolute, out var downloadUri) && downloadUri.Scheme == "https", $"{c.Id} needs an https downloadUrl");
+                Assert.Equal("github.com", downloadUri!.Host);
+                Assert.Equal(projectUri!.Host, downloadUri.Host);
+                // The download must belong to the same official upstream repository as the project page.
+                var projectPath = projectUri.AbsolutePath.Trim('/').Split('/');
+                var downloadPath = downloadUri.AbsolutePath.Trim('/').Split('/');
+                Assert.True(projectPath.Length >= 2 && downloadPath.Length >= 2
+                    && projectPath[0].Equals(downloadPath[0], StringComparison.OrdinalIgnoreCase)
+                    && projectPath[1].Equals(downloadPath[1], StringComparison.OrdinalIgnoreCase),
+                    $"{c.Id}: downloadUrl must point to the official project repository");
+                Assert.Contains("/releases/", downloadUri.AbsolutePath, StringComparison.Ordinal);
+            }
+            else
+            {
+                Assert.True(string.IsNullOrWhiteSpace(c.DownloadUrl), $"{c.Id}: non-download components must not define a downloadUrl");
+            }
+        }
+    }
+
     [Theory]
     [InlineData("{\"schema\":1,\"components\":[{\"id\":\"x\",\"name\":\"X\",\"version\":\"1\",\"author\":\"a\",\"projectUrl\":\"https://x\",\"downloadUrl\":\"https://x/a.zip\",\"archiveName\":\"a.zip\",\"sizeBytes\":10,\"sha256\":\"not-a-sha\",\"acquisitionMethod\":\"OfficialDownload\",\"files\":[{\"archivePath\":\"a\",\"destination\":\"a\"}]}]}", "SHA-256")]
     [InlineData("{\"schema\":1,\"components\":[{\"id\":\"x\",\"name\":\"X\",\"version\":\"1\",\"author\":\"a\",\"projectUrl\":\"https://x\",\"downloadUrl\":\"http://x/a.zip\",\"archiveName\":\"a.zip\",\"sizeBytes\":10,\"sha256\":\"c3f1cb331f79d1f359fd330019fddbdd576720ec918a28107755d0ede596aa8e\",\"acquisitionMethod\":\"OfficialDownload\",\"files\":[{\"archivePath\":\"a\",\"destination\":\"a\"}]}]}", "https")]

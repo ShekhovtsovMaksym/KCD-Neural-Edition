@@ -6,7 +6,7 @@ your own RTX or Radeon PC without publishing private data.
 ## Principles
 
 - **Hardware tests are never run on GitHub-hosted runners.** CI runners have no discrete gaming GPU and no game. CI runs
-  build, portability checks and the 170 non-GUI tests only.
+  build, portability checks and the 171 non-GUI tests only.
 - **Labels are earned.** A feature is *HARDWARE VERIFIED* only after a real run on that GPU model with evidence in the
   game logs. Software tests, mock GPUs and upstream compatibility statements are labelled *SOFTWARE TESTED*,
   *EXPERIMENTAL* or *EXPECTED COMPATIBLE*.

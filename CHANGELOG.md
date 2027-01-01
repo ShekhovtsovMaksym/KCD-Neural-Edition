@@ -27,6 +27,10 @@ version bump reflects the new source revision, reworked public documentation and
 - Release workflows no longer run on tag push and never publish automatically; internal AMD/NVIDIA hardware test packs
   are not part of the public Release assets.
 - UI smoke test reads the expected version from `Directory.Build.props` instead of a hardcoded string.
+- License audit re-checked live on 2027-01-01 (KCDDLSS 2.0.6 and AMDNR `v0.3.5.8-Final` exist upstream; pins unchanged).
+- New unit test enforcing that every third-party component is `redistributable: false`, has a license, and that every
+  download URL is an official GitHub release URL of the same upstream repository (171 non-GUI tests: 131 unit, 33
+  integration, 7 End-to-End).
 
 ### Removed from the public tree
 

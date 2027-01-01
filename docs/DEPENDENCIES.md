@@ -26,10 +26,13 @@ No other NuGet packages are referenced by application projects. `dotnet list Kcd
 | `mochi-model-weights` | 0.1.1 | user's own copy | four `.bin` files | 147,756,560 / 147,841,371 / 47,195,761 / 113,917,248 | `2b41c888…f7fbd` / `6503c904…fba6e` / `af75dec1…4273f` / `7e966e26…c6e33` (full values in `manifests/components.json`) | not redistributable | amd-rdna2plus | UserProvidedFile |
 | `nvidia-dlssnr` | 310.x | NVIDIA | — | — | — | NVIDIA proprietary | nvidia-rtx50plus | ManualAcquisitionRequired (no URL; UNSUPPORTED on RTX 30) |
 
-Live origin check 2026-12-29: KCDDLSS release `v2.0.5` (2026-12-27) exposes exactly the two archives above with the
-same sizes; AMDNR release `Alpha0.3.5.8.32` (2026-12-15) exposes `AMDNR-v0.3.5.8.32.zip`,
-`AMDNR-Mochi-0.1.1-component.zip`, `AMDNR-Launcher-0.3.5.144.exe`, `SHA256SUMS.txt`. The NVIDIA and AMD real archives
-were downloaded and SHA-256-verified during alpha.2 testing.
+Live origin check 2027-01-01: KCDDLSS release `v2.0.5` (2026-12-27) still exposes exactly the two archives above
+with the same sizes and SHA-256 digests; AMDNR release `Alpha0.3.5.8.32` (2026-12-15) still exposes
+`AMDNR-v0.3.5.8.32.zip`, `AMDNR-Mochi-0.1.1-component.zip`, `AMDNR-Launcher-0.3.5.144.exe`, `SHA256SUMS.txt` with the
+same digests. Newer upstream releases exist (KCDDLSS 2.0.6, AMDNR `v0.3.5.8-Final` with Mochi 0.1.2) but are not
+adopted automatically: the tested pins above remain unchanged until contents, notices, hashes and tests are reviewed.
+The NVIDIA and AMD real archives were downloaded and SHA-256-verified during alpha.2 testing; full license findings are
+in [LICENSE-AUDIT.md](LICENSE-AUDIT.md).
 
 ### Key deployed files with pinned SHA-256
 

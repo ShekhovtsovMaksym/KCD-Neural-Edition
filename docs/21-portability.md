@@ -10,7 +10,7 @@ reference folders. Requirements and how they are met:
 | Build on another computer | `tools/start-here.ps1` and `tools/build.ps1` locate .NET via `DOTNET_ROOT`/`PATH`/local fallbacks; no Visual Studio or admin needed; [DEVELOPMENT-SETUP.md](DEVELOPMENT-SETUP.md) describes a clean setup |
 | Continue development by another AI agent | `AGENTS.md`, `00-START-HERE.md`, `NEXT-AGENT-START-HERE.md`, `PROJECT_STATE.md`, `docs/01…23`, test suite as executable specification |
 | No private reference folders needed | Nothing in source, build or tests depends on local reference installations. AMD values are embedded in `profiles/catalog.json` / `manifests/components.json`; tests use synthetic fixtures. Historical evidence is not required to build or test |
-| Run automated tests without an installed game | 170 non-GUI tests run on temp folders; no game/GPU/internet needed |
+| Run automated tests without an installed game | 171 non-GUI tests run on temp folders; no game/GPU/internet needed |
 | Hardware tests when the game is installed | Manual procedure in [HARDWARE-TESTING.md](HARDWARE-TESTING.md); NVIDIA and AMD regression test packs built by `tools/publish.ps1` |
 | No personal directories as required paths | `tools/verify-portability.ps1` scans source, tools, packaging, manifests, profiles, resources, workflows and all docs for user paths, machine identifiers and secrets; fails on any hit |
 | No game binaries, mods, weights or reference data in Git | `.gitignore`, binary scan in `verify-portability.ps1`, release scan in `verify-release.ps1` (including nested ZIP entries) |
@@ -23,7 +23,7 @@ reference folders. Requirements and how they are met:
    `git clone https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition.git`
 2. Install the .NET 10 SDK (see [DEVELOPMENT-SETUP.md](DEVELOPMENT-SETUP.md)); run
    `powershell -ExecutionPolicy Bypass -File tools\start-here.ps1`.
-3. All 170 non-GUI tests must pass without any game, GPU or private folder. GUI tests need the real game binaries for
+3. All 171 non-GUI tests must pass without any game, GPU or private folder. GUI tests need the real game binaries for
    an isolated fixture copy and a cached official KCDDLSS archive (see [BUILDING-FROM-SOURCE.md](BUILDING-FROM-SOURCE.md)).
 4. Build/publish with `tools\publish.ps1`; on a target PC with the game installed run `tools\check-environment.ps1` and
    `KcdNeuralEdition.exe --detect`.

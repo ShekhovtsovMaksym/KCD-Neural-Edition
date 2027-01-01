@@ -342,13 +342,13 @@ CPU, resolution and settings. No gameplay benchmark numbers are claimed.
 ## Building From Source
 
 Requirements: Windows x64, .NET 10 SDK and optionally Git. No Visual Studio, admin rights or game installation are
-required for building and for the 170 automated non-GUI tests. GUI (FlaUI) tests additionally need a desktop session,
+required for building and for the 171 automated non-GUI tests. GUI (FlaUI) tests additionally need a desktop session,
 the real 1.9.8 game binaries for an isolated fixture copy and a cached official `KCDDLSS-2.0.5.7z` archive.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # environment, build, tests, next steps
 powershell -ExecutionPolicy Bypass -File tools\build.ps1
-powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 170 non-GUI tests
+powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 171 non-GUI tests
 powershell -ExecutionPolicy Bypass -File tools\test-ui.ps1         # 9 GUI tests (when prerequisites exist)
 powershell -ExecutionPolicy Bypass -File tools\publish.ps1         # EXE, portable ZIP, test packs, SBOM, SHA256SUMS
 powershell -ExecutionPolicy Bypass -File tools\verify-release.ps1

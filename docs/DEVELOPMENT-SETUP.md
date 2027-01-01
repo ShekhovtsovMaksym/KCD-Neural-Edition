@@ -13,7 +13,7 @@ Everything needed to build and test KCD Neural Edition on a clean Windows PC. Fo
 | Internet | — | first `dotnet restore` (NuGet packages), component downloads for real installs | automated tests themselves need no internet |
 
 No administrator rights, game installation, discrete GPU or third-party reference folders are required to build the
-project and run the 170 non-GUI tests. GUI (FlaUI) tests have extra prerequisites — see
+project and run the 171 non-GUI tests. GUI (FlaUI) tests have extra prerequisites — see
 [BUILDING-FROM-SOURCE.md](BUILDING-FROM-SOURCE.md#gui-tests).
 
 ## Install the .NET 10 SDK

@@ -62,7 +62,7 @@ docs/                                 public technical docs, guides, audits, res
 ```powershell
 tools\start-here.ps1      # environment check + portability + build + tests + next steps
 tools\build.ps1
-tools\test.ps1            # 170 non-GUI tests (no game/GPU/internet), TRX + artifacts/test-results/summary.json
+tools\test.ps1            # 171 non-GUI tests (no game/GPU/internet), TRX + artifacts/test-results/summary.json
 tools\test-ui.ps1         # 9 FlaUI tests; needs desktop, built/published EXE, real 1.9.8 game binaries (fixture copy),
                           # cached KCDDLSS-2.0.5.7z (KCDNE_UI_CACHE_ARCHIVE overrides)
 tools\publish.ps1         # tests + single-file EXE + portable + AMD pack + NVIDIA pack + SBOM + SHA256SUMS
@@ -80,7 +80,7 @@ tools\check-environment.ps1
 
 ## Workflows
 
-- `build.yml`, `tests.yml`: push/PR to `main` — build with warnings as errors + portability check, and all 170 non-GUI
+- `build.yml`, `tests.yml`: push/PR to `main` — build with warnings as errors + portability check, and all 171 non-GUI
   tests. Hardware/GUI tests are never run on GitHub-hosted runners.
 - `release.yml`: **manual only** (`workflow_dispatch`), read-only permissions; builds, tests, publishes and verifies
   artifacts, uploads public candidates and internal test packs as workflow artifacts. It never creates a Release.
@@ -105,6 +105,6 @@ binaries or archives. `.gitignore`, `verify-portability.ps1`, `verify-release.ps
 
 ## Current snapshot
 
-- Version `0.1.0-alpha.3`; 170 non-GUI + 9 GUI tests pass locally; alpha.3 artifacts rebuilt and verified locally.
+- Version `0.1.0-alpha.3`; 171 non-GUI + 9 GUI tests pass locally; alpha.3 artifacts rebuilt and verified locally.
 - Hardware status is recorded honestly in `PROJECT_STATE.md` and `docs/HARDWARE-TESTING.md`. Update these documents
   when new hardware evidence is collected; never promote a status without evidence.

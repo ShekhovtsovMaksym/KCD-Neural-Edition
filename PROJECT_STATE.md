@@ -12,7 +12,7 @@
 ## 1. Current stage — alpha.3
 
 - Application code is unchanged from alpha.2; alpha.3 is the public-repository, documentation, CI and release-prep pass.
-- 170 non-GUI tests pass (Unit 130, Integration 33, EndToEnd 7); 9 FlaUI GUI tests pass when their prerequisites exist
+- 171 non-GUI tests pass (Unit 131, Integration 33, EndToEnd 7); 9 FlaUI GUI tests pass when their prerequisites exist
   (desktop session, real 1.9.8 game binaries for an isolated fixture copy, cached official `KCDDLSS-2.0.5.7z`).
 - Release artifacts for alpha.3 are built locally from the public source with `tools/publish.ps1` and verified with
   `tools/verify-release.ps1`: `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe`, `-portable.zip`, `-sbom.json`,
@@ -61,8 +61,11 @@ Frame Generation is OFF in every profile and rejected by validators/tests. Suppo
 2. Community compatibility reports for RTX 20/40/50 and RDNA 2/3 via the Compatibility Report issue template.
 3. Owner decision on public binary Release publication (currently draft only) and optional code signing.
 4. Optional: gameplay benchmarks with reproducible methodology; physical DPI/4K display matrix.
-5. Keep open licence questions honest (see `docs/LICENSE-AUDIT.md`: AMDNR source availability, indirect NVIDIA DLL
-   extraction from the official KCDDLSS archive, user-side weight extraction, trademarks).
+5. Keep open licence questions honest (see `docs/LICENSE-AUDIT.md`, re-checked 2027-01-01: AMDNR source availability,
+   indirect NVIDIA DLL extraction from the official KCDDLSS archive, user-side weight extraction, trademarks). All
+   third-party components stay download-only/user-provided (`redistributable: false`, enforced by a unit test); do not
+   add binaries to Git or release artifacts. Newer upstream releases (KCDDLSS 2.0.6, AMDNR `v0.3.5.8-Final`) are not
+   adopted automatically.
 
 ## 6. Verification commands
 

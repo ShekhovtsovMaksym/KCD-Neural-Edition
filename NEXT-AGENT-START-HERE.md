@@ -23,14 +23,14 @@ powershell -ExecutionPolicy Bypass -File tools\start-here.ps1
 ```
 
 - Requires Windows x64 and .NET 10 SDK (the script finds `dotnet` via `DOTNET_ROOT`, `PATH` or common locations).
-- 170 non-GUI tests need no GPU, no game and no internet; GUI tests (`tools\test-ui.ps1`, 9 FlaUI tests) need a desktop
+- 171 non-GUI tests need no GPU, no game and no internet; GUI tests (`tools\test-ui.ps1`, 9 FlaUI tests) need a desktop
   session, the real 1.9.8 game binaries for an isolated fixture copy and a cached official `KCDDLSS-2.0.5.7z`.
 - Version: change only `KcdNeuralVersion` in `Directory.Build.props` (AppInfo/EXE/artifacts follow).
 - Publish/verify: `tools\publish.ps1`, then `tools\verify-release.ps1`.
 
 ## Current state in one paragraph
 
-170 non-GUI + 9 GUI tests pass when prerequisites exist. RTX 3070: all DLSS modes, DLAA and custom CNN presets were
+171 non-GUI + 9 GUI tests pass when prerequisites exist. RTX 3070: all DLSS modes, DLAA and custom CNN presets were
 `RuntimeVerified 8/8` through the alpha.2 installer (application code unchanged in alpha.3). AMD: integration and
 real-archive software tests passed (3,260 files install/verify/uninstall); physical RX 9070 re-test of this installer is
 pending via the AMD hardware test pack. NVIDIA DLSS 5 Neural Rendering is UNSUPPORTED and not offered. Frame Generation

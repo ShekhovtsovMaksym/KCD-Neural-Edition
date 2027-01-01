@@ -351,14 +351,14 @@ dépend du GPU, du CPU, de la résolution et des réglages. Aucun chiffre de ben
 ## Compilation depuis les sources
 
 Prérequis : Windows x64, .NET 10 SDK et éventuellement Git. Ni Visual Studio, ni droits administrateur, ni jeu installé
-ne sont nécessaires pour compiler et exécuter les 170 tests automatisés non-GUI. Les tests GUI (FlaUI) exigent en plus
+ne sont nécessaires pour compiler et exécuter les 171 tests automatisés non-GUI. Les tests GUI (FlaUI) exigent en plus
 une session de bureau, les vrais binaires du jeu 1.9.8 pour une copie de fixture isolée et l'archive officielle
 `KCDDLSS-2.0.5.7z` en cache.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # environnement, build, tests, étapes suivantes
 powershell -ExecutionPolicy Bypass -File tools\build.ps1
-powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 170 tests non-GUI
+powershell -ExecutionPolicy Bypass -File tools\test.ps1            # 171 tests non-GUI
 powershell -ExecutionPolicy Bypass -File tools\test-ui.ps1         # 9 tests GUI (si les prérequis existent)
 powershell -ExecutionPolicy Bypass -File tools\publish.ps1         # EXE, ZIP portable, packs de test, SBOM, SHA256SUMS
 powershell -ExecutionPolicy Bypass -File tools\verify-release.ps1

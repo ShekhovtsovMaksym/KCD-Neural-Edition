@@ -49,10 +49,10 @@ Scripts locate `dotnet` automatically (`DOTNET_ROOT`, `PATH`, `..\tools\dotnet`,
 
 | Suite | Tests | Requirements |
 |---|---|---|
-| `KcdNeuralEdition.UnitTests` | 130 | none |
+| `KcdNeuralEdition.UnitTests` | 131 | none |
 | `KcdNeuralEdition.IntegrationTests` | 33 | none (synthetic verified archives and fixture game folders in `%TEMP%`) |
 | `KcdNeuralEdition.EndToEndTests` | 7 | none (runs the built CLI against isolated fixture folders) |
-| **Non-GUI total** | **170** | no game, GPU or internet |
+| **Non-GUI total** | **171** | no game, GPU or internet |
 | `KcdNeuralEdition.UiTests` (FlaUI) | 9 | Windows desktop session + real game binaries + cached archive (optional, skip gracefully when absent) |
 
 Tests never touch the real game folder or the real `%LOCALAPPDATA%` application data. Data is isolated via

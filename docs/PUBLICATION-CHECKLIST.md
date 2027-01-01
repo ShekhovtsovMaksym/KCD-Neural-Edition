@@ -18,7 +18,7 @@ explicit decision; until then a prepared release stays in Draft.
 
 - [ ] `tools/verify-portability.ps1` — no personal paths/secrets/binaries/docs leaks; required public structure; workflow
       guards; clean tracked index.
-- [ ] `tools/test.ps1` — 170/170 non-GUI tests.
+- [ ] `tools/test.ps1` — 171/171 non-GUI tests.
 - [ ] `tools/test-ui.ps1` — 9/9 GUI tests when the desktop/game fixture/archive prerequisites exist (skip gracefully
       otherwise; not run on hosted CI).
 - [ ] `tools/publish.ps1` — artifacts generated from tracked public source only.
