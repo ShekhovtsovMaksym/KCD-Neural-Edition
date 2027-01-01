@@ -1,7 +1,8 @@
 # NEXT-AGENT-START-HERE — minimal hand-over
 
-You are continuing **KCD Neural Edition** at **0.1.0-alpha.3** in the public GitHub repository
-`ShekhovtsovMaksym/KCD-Neural-Edition` (default branch `main`, public).
+You are continuing **KCD Neural Edition** at **0.1.0-alpha.3**. The cleaned public source history is prepared on the
+local branch `main` for the target repository `ShekhovtsovMaksym/KCD-Neural-Edition`; remote creation and first push
+are pending GitHub authentication (the `origin` URL is already configured, nothing has been pushed yet).
 
 ## Read first (in this order)
 

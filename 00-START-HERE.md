@@ -1,7 +1,8 @@
 # KCD Neural Edition — START HERE
 
 **Version 0.1.0-alpha.3** · Windows x64 · .NET 10 LTS · WPF + CLI · MIT
-Status: **public alpha — source published, binary release in draft**.
+Status: **public-ready alpha — source tree and release artifacts verified from a clean local clone; GitHub remote,
+Actions and Draft Release pending authentication (not yet pushed).**
 
 KCD Neural Edition is a free, open-source installer and manager that adds modern upscaling (and, on AMD, neural
 rendering) to **Kingdom Come: Deliverance** (2018, Steam 1.9.8, DX11):

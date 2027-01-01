@@ -2,9 +2,12 @@
 
 > Single source of truth for continuing without chat history.
 > Version: `0.1.0-alpha.3` (single source: `KcdNeuralVersion` in `Directory.Build.props`).
-> Public repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition> (branch `main`).
-> Status: public alpha source + draft release preparation. Binary release publication requires the owner's explicit
-> decision (manual `publish-release.yml` with `PUBLISH` confirmation).
+> Target public repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition> (publication prepared locally;
+> remote creation and push are pending GitHub authentication — origin is configured, nothing has been pushed yet).
+> Version: `0.1.0-alpha.3` (single source: `KcdNeuralVersion` in `Directory.Build.props`).
+> Status: public source tree + release artifacts prepared and verified from a clean local clone; GitHub remote,
+> GitHub Actions and Draft Release are **not yet created** (blocked on GitHub authentication). Binary Release
+> publication additionally requires the owner's explicit decision (manual `publish-release.yml` with `PUBLISH`).
 
 ## 1. Current stage — alpha.3
 

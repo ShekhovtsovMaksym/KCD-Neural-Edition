@@ -1,6 +1,7 @@
 # 15. GitHub Publication
 
-KCD Neural Edition is published as a public open-source repository:
+KCD Neural Edition is prepared for publication as a public open-source repository (publication is pending GitHub
+authentication; the target URL is configured as `origin`, nothing has been pushed yet):
 
 - Repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition>
 - Default branch: `main`

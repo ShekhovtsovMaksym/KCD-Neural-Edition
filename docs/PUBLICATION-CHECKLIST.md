@@ -1,7 +1,9 @@
 # Publication Checklist (before any public binary Release)
 
-Source code and documentation are public in <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition>. Publishing a
-public **binary GitHub Release** requires the owner's explicit decision; until then the release stays in Draft.
+The public source tree is prepared in the local `main` branch for
+<https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition>; GitHub publication, Actions verification and the Draft
+Release are pending authentication. Publishing a public **binary GitHub Release** additionally requires the owner's
+explicit decision; until then a prepared release stays in Draft.
 
 ## Preconditions
 
