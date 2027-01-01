@@ -24,7 +24,7 @@ reference folders. Requirements and how they are met:
 2. Install the .NET 10 SDK (see [DEVELOPMENT-SETUP.md](DEVELOPMENT-SETUP.md)); run
    `powershell -ExecutionPolicy Bypass -File tools\start-here.ps1`.
 3. All 171 non-GUI tests must pass without any game, GPU or private folder. GUI tests need the real game binaries for
-   an isolated fixture copy and a cached official KCDDLSS archive (see [BUILDING-FROM-SOURCE.md](BUILDING-FROM-SOURCE.md)).
+   an isolated fixture copy and cached official KCDDLSS and NVIDIA DLSS SDK archives (see [BUILDING-FROM-SOURCE.md](BUILDING-FROM-SOURCE.md)).
 4. Build/publish with `tools\publish.ps1`; on a target PC with the game installed run `tools\check-environment.ps1` and
    `KcdNeuralEdition.exe --detect`.
 5. Optional private evidence (raw hardware logs, baseline game copies, downloaded component archives) is never stored

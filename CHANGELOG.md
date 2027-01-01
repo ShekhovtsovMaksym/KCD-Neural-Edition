@@ -28,6 +28,11 @@ version bump reflects the new source revision, reworked public documentation and
   are not part of the public Release assets.
 - UI smoke test reads the expected version from `Directory.Build.props` instead of a hardcoded string.
 - License audit re-checked live on 2027-01-01 (KCDDLSS 2.0.6 and AMDNR `v0.3.5.8-Final` exist upstream; pins unchanged).
+- **NVIDIA DLSS runtime from NVIDIA directly:** `nvngx_dlss.dll` 310.9.1 is now a separate component
+  (`nvidia-dlss-runtime`) downloaded by the user from NVIDIA's official GitHub release (`NVIDIA/DLSS` v310.9.1,
+  `ngx_dlss_demo_windows.zip`) instead of being extracted from the KCDDLSS archive. The KCDDLSS archive is still
+  downloaded only for its Unlicense/MIT files (`KCDDLSS.asi`, `version.dll`, licence texts). The resulting DLL is
+  byte-identical (same SHA-256) to the one used in the RTX 3070 hardware runs.
 - New unit test enforcing that every third-party component is `redistributable: false`, has a license, and that every
   download URL is an official GitHub release URL of the same upstream repository (171 non-GUI tests: 131 unit, 33
   integration, 7 End-to-End).

@@ -6,16 +6,13 @@ Backend id: `nvidia`. Status: **Hardware Verified on GeForce RTX 3070 (Ampere, 8
 
 | Component | Files in `Bin\Win64` | Source | SHA-256 |
 |---|---|---|---|
-| `kcddlss-nvidia` 2.0.5 | `KCDDLSS.asi` (242,176 B) | `KCDDLSS-2.0.5.7z` → `KCDDLSS/install/` | `a8cd4366bc0f455734b070191158624b04f75cfc5ca565eff75709fb4047477c` |
-| | `nvngx_dlss.dll` (58,956,912 B, NVIDIA DLSS 310.9.1) | same archive | `3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983` |
+| `kcddlss-nvidia` 2.0.5 | `KCDDLSS.asi` (242,176 B) | `KCDDLSS-2.0.5.7z` -> `KCDDLSS/install/` | `a8cd4366bc0f455734b070191158624b04f75cfc5ca565eff75709fb4047477c` |
 | | `version.dll` (2,435,816 B, Ultimate ASI Loader 10.0.2) | same archive | `57ec56390c92a18b82f58855e63c93985e254d1e29d5f75cbc28dc08f96c8a12` |
-| | `Ultimate-ASI-Loader-LICENSE.txt`, `NVIDIA-DLSS-LICENSE.txt` | same archive | — |
+| | `Ultimate-ASI-Loader-LICENSE.txt`, `NVIDIA-DLSS-LICENSE.txt` | same archive | - |
+| `nvidia-dlss-runtime` 310.9.1 | `nvngx_dlss.dll` (58,956,912 B, NVIDIA DLSS 310.9.1) | `ngx_dlss_demo_windows.zip` (NVIDIA/DLSS release v310.9.1) -> `DLSS_Sample_App/bin/ngx_dlss_demo/` | `3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983` |
 | generated | `KCDDLSS.ini` | `ConfigGenerator` | per profile |
 
-Archive: `KCDDLSS-2.0.5.7z` (NVIDIA standard download, 38,326,328 bytes, SHA-256
-`c3f1cb331f79d1f359fd330019fddbdd576720ec918a28107755d0ede596aa8e`, official release v2.0.5 of 2026-12-27). The
-similar `KCDDLSS-2.0.5-OptiScaler.7z` is a different package for AMD/Intel/GTX and is never used for NVIDIA profiles.
-Upstream 2.0.5 was the newest release at the time of work; no newer version existed to evaluate.
+Archives: `KCDDLSS-2.0.5.7z` (NVIDIA standard download, 38,326,328 bytes, SHA-256 `c3f1cb331f79d1f359fd330019fddbdd576720ec918a28107755d0ede596aa8e`, official release v2.0.5 of 2026-12-27) and `ngx_dlss_demo_windows.zip` (84,484,111 bytes, SHA-256 `21c0511c6b45e80c9d0338f504f4f986d261d52050f7fe2af480e3c42581fc35`, NVIDIA/DLSS official release v310.9.1 of 2026-09-08). The `nvngx_dlss.dll` inside the NVIDIA package is byte-identical (same SHA-256) to the DLL previously used in the RTX 3070 hardware runs; it is now obtained directly from NVIDIA rather than extracted from KCDDLSS. The similar `KCDDLSS-2.0.5-OptiScaler.7z` is a different package for AMD/Intel/GTX and is never used for NVIDIA profiles. Newer upstream releases (KCDDLSS 2.0.6, NVIDIA DLSS 310.9.16) are not adopted automatically; pins change only after contents, licence notices, hashes and tests are reviewed.
 
 The `KCDDLSS/install/FrameGeneration/` directory (AMD FSR 3 / NVIDIA Streamline + `nvngx_dlssg.dll`) is deliberately not
 extracted. `KCDDLSS/install/KCDDLSS.ini` from the archive is not copied; KCDDLSS.ini is generated/patched by the app.

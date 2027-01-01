@@ -96,7 +96,7 @@
   "wizard.neural.import": "Importer le dossier des poids...",
   "wizard.neural.skip": "Ignorer et utiliser FSR Only",
   "wizard.license.title": "Informations de licence",
-  "wizard.license.body": "KCD Neural Edition est un logiciel libre sous licence MIT. Les composants tiers conservent leurs propres licences et sont récupérés depuis leurs sources officielles : KCDDLSS (The Unlicense), Ultimate ASI Loader (MIT), NVIDIA DLSS runtime (NVIDIA RTX SDKs License), AMDNR (licences mixtes incluses dans le paquet). Cette application ne redistribue ni binaires tiers ni poids de modèles. En continuant, vous confirmez avoir lu les notices des tiers.",
+  "wizard.license.body": "KCD Neural Edition est un logiciel libre sous licence MIT. Les composants tiers conservent leurs propres licences et sont récupérés depuis leurs sources officielles : KCDDLSS (The Unlicense), Ultimate ASI Loader (MIT), NVIDIA DLSS runtime (telecharge directement depuis la release GitHub officielle NVIDIA, NVIDIA RTX SDKs License), AMDNR (licences mixtes incluses dans le paquet). Cette application ne redistribue ni binaires tiers ni poids de modèles. En continuant, vous confirmez avoir lu les notices des tiers.",
   "wizard.license.accept": "Je comprends et accepte les conditions de licence des tiers",
   "wizard.summary.title": "Résumé de l'installation",
   "wizard.summary.body": "Vérifiez le plan ci-dessous. Rien n'est modifié dans le dossier du jeu avant de cliquer sur Installer.",

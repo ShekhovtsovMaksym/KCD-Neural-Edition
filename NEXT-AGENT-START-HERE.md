@@ -24,7 +24,7 @@ powershell -ExecutionPolicy Bypass -File tools\start-here.ps1
 
 - Requires Windows x64 and .NET 10 SDK (the script finds `dotnet` via `DOTNET_ROOT`, `PATH` or common locations).
 - 171 non-GUI tests need no GPU, no game and no internet; GUI tests (`tools\test-ui.ps1`, 9 FlaUI tests) need a desktop
-  session, the real 1.9.8 game binaries for an isolated fixture copy and a cached official `KCDDLSS-2.0.5.7z`.
+  session, the real 1.9.8 game binaries for an isolated fixture copy and a cached official `KCDDLSS-2.0.5.7z` and NVIDIA DLSS SDK `ngx_dlss_demo_windows-310.9.1.zip`.
 - Version: change only `KcdNeuralVersion` in `Directory.Build.props` (AppInfo/EXE/artifacts follow).
 - Publish/verify: `tools\publish.ps1`, then `tools\verify-release.ps1`.
 

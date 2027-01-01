@@ -93,7 +93,7 @@ Write-Step 'Next steps'
 Write-Info 'GUI from source:    dotnet run --project src\KcdNeuralEdition.App'
 Write-Info 'CLI from source:    dotnet run --project src\KcdNeuralEdition.Cli -- --list-profiles'
 Write-Info 'Published EXE:      tools\publish.ps1  ->  artifacts\KCD-Neural-Edition-v<version>-win-x64.exe'
-Write-Info 'GUI tests (FlaUI):  tools\test-ui.ps1  (needs desktop, real 1.9.8 game binaries + cached KCDDLSS archive)'
+Write-Info 'GUI tests (FlaUI):  tools\test-ui.ps1  (needs desktop, real 1.9.8 game binaries + cached component archives)'
 Write-Info 'Documentation:      docs\DEVELOPMENT-SETUP.md, docs\BUILDING-FROM-SOURCE.md, docs\HARDWARE-TESTING.md'
 Write-Host ''
 Write-Host 'START HERE: READY' -ForegroundColor Green

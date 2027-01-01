@@ -47,7 +47,7 @@
     125–200% DPI were not physically tested (layout is DPI-independent WPF + work-area clamp/ScrollViewer).
 18. **GUI automation gaps:** 9 FlaUI tests cover the main GUI scenarios, but custom-profile CRUD buttons and the update
     "Skip" button are exercised by service/unit tests rather than individually clicked. UI tests skip gracefully when
-    the cached KCDDLSS archive or real 1.9.8 binaries are absent (they use isolated copies, never the real game).
+    the cached archives or real 1.9.8 binaries are absent (they use isolated copies, never the real game).
 19. **Xbox / Microsoft Store version** is not supported (KCDDLSS upstream excludes it).
 20. **AMDNR, Mochi weights and NVIDIA DLL redistribution questions remain open** — see [LICENSE-AUDIT.md](LICENSE-AUDIT.md).
 

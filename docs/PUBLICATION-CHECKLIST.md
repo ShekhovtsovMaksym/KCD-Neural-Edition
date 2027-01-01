@@ -12,7 +12,8 @@ explicit decision; until then a prepared release stays in Draft.
 - [ ] Version tag matches `KcdNeuralVersion` in `Directory.Build.props` (`v0.1.0-alpha.3`); alpha/beta/rc are
       published as pre-releases.
 - [ ] Open legal questions in [LICENSE-AUDIT.md](LICENSE-AUDIT.md) reviewed (AMDNR GPL source availability — upstream
-      v0.3.6; indirect NVIDIA DLL extraction from the official KCDDLSS archive; Mochi weight extraction; trademarks).
+      source publication still pending; NVIDIA RTX SDKs License compliance for downloading NVIDIA's official release
+      at the user's request — no redistribution by us; Mochi weight extraction; trademarks).
 
 ## Local gates (all must pass on a clean checkout)
 

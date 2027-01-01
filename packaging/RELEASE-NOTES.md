@@ -7,9 +7,10 @@ KCD Neural Edition is a free, open-source (MIT) Windows desktop installer and ma
 (where supported) neural rendering to **Kingdom Come: Deliverance** (2018, DX11) with one application for NVIDIA GeForce
 RTX and AMD Radeon. Frame Generation is always OFF.
 
-Alpha.3 is the public-repository release over alpha.2: the application code is unchanged, the version metadata and
-release artifacts were rebuilt from the public source, and documentation, branding, screenshots, CI and repository
-templates were finalized for public development.
+Alpha.3 is the public-repository release over alpha.2: documentation, branding, screenshots, CI and repository
+templates were finalized for public development, and the NVIDIA DLSS runtime is now downloaded directly from NVIDIA's
+official `NVIDIA/DLSS` release instead of being extracted from the KCDDLSS archive (the resulting `nvngx_dlss.dll` is
+byte-identical to the hardware-tested file).
 
 ## Assets in this Release
 
@@ -52,8 +53,10 @@ details and limits (main-menu measurements, not gameplay benchmarks; no guarante
 
 ## NVIDIA functionality
 
-- Native DLSS Super Resolution and DLAA via KCDDLSS 2.0.5, Ultimate ASI Loader 10.0.2 and NVIDIA DLSS 310.9.1
-  (`nvngx_dlss.dll` from the official KCDDLSS package). NGX is loaded from the installed NVIDIA driver.
+- Native DLSS Super Resolution and DLAA via KCDDLSS 2.0.5 (The Unlicense/MIT parts: `KCDDLSS.asi`, `version.dll`
+  = Ultimate ASI Loader 10.0.2, licence texts) and NVIDIA DLSS 310.9.1 (`nvngx_dlss.dll` downloaded directly by the
+  user from NVIDIA's official `NVIDIA/DLSS` v310.9.1 GitHub release). NGX is loaded from the installed NVIDIA driver.
+  The `nvngx_dlss.dll` copy inside the KCDDLSS archive is not extracted.
 - Installed files: `KCDDLSS.asi`, `nvngx_dlss.dll`, `version.dll`, generated `KCDDLSS.ini`, license texts.
 - No OptiScaler, AMDNR or Frame Generation is installed for NVIDIA profiles. `FrameGeneration` is never extracted.
 - In-game: Options → Advanced Graphics (DLSS/Upscaling, Sharpening, DLSS Model Transformer/CNN); `r_DLSSInfo 1` in the
@@ -100,10 +103,16 @@ kept and reported.
 - CI workflows split into build, tests, manual read-only release preparation and an explicit, confirmation-gated
   publication workflow (pre-release for alpha). No automatic publication on push/tags.
 - Reworked README in English, Russian and French; original banner/social preview; fresh screenshots without personal paths.
+- No third-party binaries or model weights are bundled. The NVIDIA DLSS runtime (`nvngx_dlss.dll` 310.9.1) is
+  downloaded by the user straight from NVIDIA's official GitHub release (`NVIDIA/DLSS` v310.9.1); KCDDLSS 2.0.5
+  supplies only its Unlicense/MIT files (`KCDDLSS.asi`, `version.dll`, licence texts). AMD components are downloaded
+  from their official upstream AMDNR releases. Nothing inside downloaded archives is executed.
 - Internal machine-specific reports and old screenshots were removed from the public tree; local source history was
   preserved outside the public repository.
 - `tools/verify-portability.ps1` extended to documentation and workflow guards; `tools/check-environment.ps1` marks
   Git/GPU/game as optional.
+- 171 non-GUI tests pass (includes a unit test enforcing non-redistributable components and official repository
+  download URLs only).
 
 ## Known issues
 

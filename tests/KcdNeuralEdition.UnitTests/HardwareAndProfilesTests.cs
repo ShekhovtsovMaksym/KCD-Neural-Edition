@@ -211,7 +211,7 @@ public class HardwareAndProfilesTests
 
         var nv = ComponentResolver.Resolve(catalog, GraphicsBackend.Nvidia, profiles.Get(ProfileKeys.NvidiaQuality), Rtx3070);
         Assert.True(nv.SupportsProfile);
-        Assert.Equal(["kcddlss-nvidia"], nv.Required.Select(c => c.Id));
+        Assert.Equal(["nvidia-dlss-runtime", "kcddlss-nvidia"], nv.Required.Select(c => c.Id));
         Assert.DoesNotContain(nv.Required, c => c.Id.StartsWith("amdnr", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(nv.Optional, c => c.Id == "nvidia-dlssnr" && c.AcquisitionMethod != AcquisitionMethod.ManualAcquisitionRequired);
 

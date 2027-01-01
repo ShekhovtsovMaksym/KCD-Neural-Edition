@@ -89,6 +89,6 @@ not part of the repository.
 | GUI (FlaUI/UIA3) | 9 | `tools/test-ui.ps1`; real published/built EXE process; isolated fixture game/archive; skip gracefully without prerequisites |
 
 UI tests run in an isolated `KCDNE_DATA_DIR` with an isolated fixture Steam library (copies of real 1.9.8 exe/dll +
-synthetic Data/Engine) and cached official KCDDLSS archive; they skip gracefully if prerequisites are absent. Test seams:
+synthetic Data/Engine) and cached official KCDDLSS and NVIDIA DLSS SDK archives; they skip gracefully if prerequisites are absent. Test seams:
 `KCDNE_GPU_OVERRIDE`, `KCDNE_DISPLAY_OVERRIDE`, `KCDNE_DATA_DIR`, `KCDNE_STEAM_ROOT`, `KCDNE_OFFLINE`, `KCDNE_UI_EXE`,
-`KCDNE_UI_CACHE_ARCHIVE`.
+`KCDNE_UI_CACHE_ARCHIVE`, `KCDNE_UI_DLSS_SDK_ARCHIVE`.

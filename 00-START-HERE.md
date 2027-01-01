@@ -61,10 +61,11 @@ names, SBOM, docs checks). Do not hardcode versions in code/scripts.
 
 ## Bottom line
 
-- Application code is unchanged since alpha.2; alpha.3 is the public-repository release with reworked documentation,
-  CI hardening, original branding and fresh screenshots.
+- Application logic is unchanged from alpha.2; alpha.3 is the public-repository release with reworked documentation,
+  CI hardening, original branding and fresh screenshots. The only behaviour change is the NVIDIA runtime source: the
+  proprietary `nvngx_dlss.dll` is downloaded directly from NVIDIA's official release instead of from the KCDDLSS archive.
 - 171 non-GUI tests cover the engine; 9 FlaUI GUI tests cover the real application process when the required fixture
-  archive/game binaries are available.
+  archives/game binaries are available.
 - Physical AMD RX 9070 re-testing of this installer remains pending and is tracked honestly in `PROJECT_STATE.md`.
 - Public binary Release publication requires the owner's explicit decision; the release workflow never publishes
   automatically.

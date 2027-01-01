@@ -17,7 +17,7 @@ public sealed class ConflictDetector
     {
         ["KCDDLSS.asi"] = "a8cd4366bc0f455734b070191158624b04f75cfc5ca565eff75709fb4047477c",   // KCDDLSS 2.0.5
         ["version.dll"] = "57ec56390c92a18b82f58855e63c93985e254d1e29d5f75cbc28dc08f96c8a12",   // Ultimate ASI Loader 10.0.2 (KCDDLSS package)
-        ["nvngx_dlss.dll"] = "3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983", // NVIDIA DLSS 310.9.1 (KCDDLSS NVIDIA package)
+        ["nvngx_dlss.dll"] = "3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983", // NVIDIA DLSS 310.9.1 (NVIDIA official release)
         [@"AMDNR\OptiScaler.dll"] = "09402ef79741bd456297233c56922ef893a1b9d19b7b4037bc1287930d057538", // AMDNR 0.3.5.8.32
         [@"AMDNR\MochizukiNrRuntime.dll"] = "73efacbf477dac801b74c984e0d19c73c2804216f6437733eb171a3cb978a18f", // Mochi 0.1.1
     };

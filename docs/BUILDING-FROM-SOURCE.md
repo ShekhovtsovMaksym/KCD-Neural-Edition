@@ -68,11 +68,18 @@ Tests never touch the real game folder or the real `%LOCALAPPDATA%` application 
 3. The real Kingdom Come: Deliverance 1.9.8 `KingdomCome.exe` and `WHGame.dll` installed on the machine. They are
    copied into an isolated temporary fixture; the real game folder is never modified. Without them the tests return
    early (skipped).
-4. A cached official `KCDDLSS-2.0.5.7z` archive. Default location:
-   `%LOCALAPPDATA%\KCD-Neural-Edition\cache\components\kcddlss-nvidia\KCDDLSS-2.0.5.7z`; override with
-   `KCDNE_UI_CACHE_ARCHIVE`. Without it the tests return early.
+4. Two cached official component archives:
+   - `KCDDLSS-2.0.5.7z` at
+     `%LOCALAPPDATA%\KCD-Neural-Edition\cache\components\kcddlss-nvidia\KCDDLSS-2.0.5.7z`
+     (override with `KCDNE_UI_CACHE_ARCHIVE`);
+   - `ngx_dlss_demo_windows-310.9.1.zip` from NVIDIA's official `NVIDIA/DLSS` v310.9.1 release at
+     `%LOCALAPPDATA%\KCD-Neural-Edition\cache\components\nvidia-dlss-runtime\ngx_dlss_demo_windows-310.9.1.zip`
+     (override with `KCDNE_UI_DLSS_SDK_ARCHIVE`).
 
-Never copy the real game binaries, the real archive, fixture folders or UI test output into Git.
+   Without both archives the tests return early (skipped). The archives are downloaded from the official upstream
+   releases listed in `manifests/components.json` (for example via one dry-run/real install on the same PC).
+
+Never copy the real game binaries, the real archives, fixture folders or UI test output into Git.
 
 ## Publish
 

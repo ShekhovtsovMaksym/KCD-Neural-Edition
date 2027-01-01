@@ -3,17 +3,21 @@
 > Single source of truth for continuing without chat history.
 > Version: `0.1.0-alpha.3` (single source: `KcdNeuralVersion` in `Directory.Build.props`).
 > Target public repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition> (publication prepared locally;
-> remote creation and push are pending GitHub authentication — origin is configured, nothing has been pushed yet).
-> Version: `0.1.0-alpha.3` (single source: `KcdNeuralVersion` in `Directory.Build.props`).
+> remote creation and push are pending GitHub authentication - origin is configured, nothing has been pushed yet).
 > Status: public source tree + release artifacts prepared and verified from a clean local clone; GitHub remote,
 > GitHub Actions and Draft Release are **not yet created** (blocked on GitHub authentication). Binary Release
 > publication additionally requires the owner's explicit decision (manual `publish-release.yml` with `PUBLISH`).
 
-## 1. Current stage — alpha.3
+## 1. Current stage - alpha.3
 
-- Application code is unchanged from alpha.2; alpha.3 is the public-repository, documentation, CI and release-prep pass.
-- 171 non-GUI tests pass (Unit 131, Integration 33, EndToEnd 7); 9 FlaUI GUI tests pass when their prerequisites exist
-  (desktop session, real 1.9.8 game binaries for an isolated fixture copy, cached official `KCDDLSS-2.0.5.7z`).
+- Application logic is unchanged from alpha.2 apart from one NVIDIA manifest change: `nvngx_dlss.dll` 310.9.1 is now
+  downloaded directly from NVIDIA's official `NVIDIA/DLSS` v310.9.1 GitHub release (`nvidia-dlss-runtime`) instead of
+  being extracted from the KCDDLSS archive; the DLL is byte-identical (same SHA-256) to the hardware-tested file.
+  KCDDLSS still supplies only its Unlicense/MIT files (`KCDDLSS.asi`, `version.dll`, licence texts).
+- 171 non-GUI tests pass (Unit 131, Integration 33, EndToEnd 7), including a policy test that every third-party component
+  is `redistributable: false` and every download URL points to the official upstream GitHub repository; 9 FlaUI GUI
+  tests pass when their prerequisites exist (desktop session, real 1.9.8 game binaries for an isolated fixture copy,
+  cached official `KCDDLSS-2.0.5.7z` and `ngx_dlss_demo_windows-310.9.1.zip`).
 - Release artifacts for alpha.3 are built locally from the public source with `tools/publish.ps1` and verified with
   `tools/verify-release.ps1`: `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe`, `-portable.zip`, `-sbom.json`,
   `SHA256SUMS.txt`, `RELEASE-NOTES.md`; internal test packs `-amd-test.zip` / `-nvidia-test.zip` are built too but are
@@ -62,7 +66,7 @@ Frame Generation is OFF in every profile and rejected by validators/tests. Suppo
 3. Owner decision on public binary Release publication (currently draft only) and optional code signing.
 4. Optional: gameplay benchmarks with reproducible methodology; physical DPI/4K display matrix.
 5. Keep open licence questions honest (see `docs/LICENSE-AUDIT.md`, re-checked 2027-01-01: AMDNR source availability,
-   indirect NVIDIA DLL extraction from the official KCDDLSS archive, user-side weight extraction, trademarks). All
+   NVIDIA RTX SDKs License compliance for direct official download, user-side weight extraction, trademarks). All
    third-party components stay download-only/user-provided (`redistributable: false`, enforced by a unit test); do not
    add binaries to Git or release artifacts. Newer upstream releases (KCDDLSS 2.0.6, AMDNR `v0.3.5.8-Final`) are not
    adopted automatically.

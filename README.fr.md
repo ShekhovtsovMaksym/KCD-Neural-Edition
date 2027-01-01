@@ -223,9 +223,11 @@ L'application ne modifie jamais la résolution Windows et n'abaisse pas les rég
 
 ## NVIDIA DLSS et DLAA
 
-- Composants téléchargés depuis les sources officielles et vérifiés : **KCDDLSS 2.0.5**, **Ultimate ASI Loader 10.0.2**
-  (comme `version.dll`) et **NVIDIA DLSS 310.9.1** (`nvngx_dlss.dll`, issus du paquet officiel KCDDLSS). Le dossier
-  `FrameGeneration` n'est jamais extrait.
+- Composants téléchargés depuis les sources officielles et vérifiés : **KCDDLSS 2.0.5** (The Unlicense ; fournit aussi
+  **Ultimate ASI Loader 10.0.2** comme `version.dll` et le texte de licence NVIDIA) et **NVIDIA DLSS 310.9.1**
+  (`nvngx_dlss.dll`), téléchargé **directement depuis la release GitHub officielle NVIDIA** `NVIDIA/DLSS` v310.9.1
+  (`ngx_dlss_demo_windows.zip`). La copie de `nvngx_dlss.dll` présente dans l'archive KCDDLSS n'est pas extraite, et le
+  dossier `FrameGeneration` n'est jamais extrait.
 - Fichiers installés : `KCDDLSS.asi`, `nvngx_dlss.dll`, `version.dll`, `KCDDLSS.ini` généré et textes de licence.
 - NGX est chargé depuis le pilote NVIDIA installé (`_nvngx.dll`). Les diagnostics attendent des lignes comme
   `NVSDK_NGX_D3D11_Init_ProjectID: result 0x1` et `CreateFeature … result 0x1`.
@@ -353,7 +355,7 @@ dépend du GPU, du CPU, de la résolution et des réglages. Aucun chiffre de ben
 Prérequis : Windows x64, .NET 10 SDK et éventuellement Git. Ni Visual Studio, ni droits administrateur, ni jeu installé
 ne sont nécessaires pour compiler et exécuter les 171 tests automatisés non-GUI. Les tests GUI (FlaUI) exigent en plus
 une session de bureau, les vrais binaires du jeu 1.9.8 pour une copie de fixture isolée et l'archive officielle
-`KCDDLSS-2.0.5.7z` en cache.
+`KCDDLSS-2.0.5.7z` et `ngx_dlss_demo_windows-310.9.1.zip` (NVIDIA DLSS SDK) en cache.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # environnement, build, tests, étapes suivantes

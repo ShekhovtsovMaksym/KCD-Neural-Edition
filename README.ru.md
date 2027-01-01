@@ -223,9 +223,11 @@ KcdNeuralEdition.exe --help
 
 ## NVIDIA DLSS и DLAA
 
-- Компоненты загружаются с официальных источников и проверяются: **KCDDLSS 2.0.5**, **Ultimate ASI Loader 10.0.2**
-  (как `version.dll`) и **NVIDIA DLSS 310.9.1** (`nvngx_dlss.dll` из официального пакета KCDDLSS). Папка
-  `FrameGeneration` никогда не извлекается.
+- Компоненты загружаются с официальных источников и проверяются: **KCDDLSS 2.0.5** (The Unlicense; также даёт
+  **Ultimate ASI Loader 10.0.2** как `version.dll` и текст лицензии NVIDIA) и **NVIDIA DLSS 310.9.1**
+  (`nvngx_dlss.dll`), который скачивается **напрямую из официального GitHub-релиза NVIDIA** `NVIDIA/DLSS` v310.9.1
+  (`ngx_dlss_demo_windows.zip`). Копия `nvngx_dlss.dll` из архива KCDDLSS не извлекается, папка `FrameGeneration`
+  не извлекается никогда.
 - Устанавливаемые файлы: `KCDDLSS.asi`, `nvngx_dlss.dll`, `version.dll`, сгенерированный `KCDDLSS.ini` и тексты лицензий.
 - NGX загружается из установленного драйвера NVIDIA (`_nvngx.dll`). Диагностика ожидает строки лога
   `NVSDK_NGX_D3D11_Init_ProjectID: result 0x1` и `CreateFeature … result 0x1`.
@@ -347,7 +349,7 @@ GPU, CPU, разрешения и настроек. Игровые бенчма�
 
 Требования: Windows x64, .NET 10 SDK и по желанию Git. Visual Studio, права администратора и установленная игра для
 сборки и 171 автоматических non-GUI тестов не нужны. GUI-тесты (FlaUI) дополнительно требуют рабочий стол, реальные
-бинарники игры 1.9.8 для изолированной копии-фикстуры и закэшированный официальный архив `KCDDLSS-2.0.5.7z`.
+бинарники игры 1.9.8 для изолированной копии-фикстуры и закэшированный официальный архив `KCDDLSS-2.0.5.7z` и архив NVIDIA DLSS SDK `ngx_dlss_demo_windows-310.9.1.zip`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # окружение, сборка, тесты, следующие шаги

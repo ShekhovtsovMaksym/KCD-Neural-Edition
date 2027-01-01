@@ -57,4 +57,4 @@ dotnet run --project src\KcdNeuralEdition.Cli -- --list-profiles
 | NuGet restore fails | check internet/proxy; packages are SharpCompress 1.0.0, xunit 2.9.3, xunit.runner.visualstudio 3.1.5, Microsoft.NET.Test.Sdk 18.13.0, FlaUI.Core/UIA3 5.0.0 |
 | GUI strings look wrong after editing JSON | JSON must stay UTF-8; localization key tests catch mistakes |
 | `KCDNE_GPU_OVERRIDE` left set | `Remove-Item Env:KCDNE_GPU_OVERRIDE` |
-| GUI tests silently pass/skip | They return early when real 1.9.8 binaries or the cached KCDDLSS archive are missing; see [BUILDING-FROM-SOURCE.md](BUILDING-FROM-SOURCE.md#gui-tests) |
+| GUI tests silently pass/skip | They return early when real 1.9.8 binaries or the cached archives are missing; see [BUILDING-FROM-SOURCE.md](BUILDING-FROM-SOURCE.md#gui-tests) |

@@ -19,7 +19,8 @@ No other NuGet packages are referenced by application projects. `dotnet list Kcd
 
 | Component id | Version | Author / owner | Archive | Size (bytes) | SHA-256 | License | Hardware tag | Acquisition |
 |---|---|---|---|---|---|---|---|---|
-| `kcddlss-nvidia` | 2.0.5 | mrtaxerman | `KCDDLSS-2.0.5.7z` | 38,326,328 | `c3f1cb331f79d1f359fd330019fddbdd576720ec918a28107755d0ede596aa8e` | Unlicense; MIT (UAL); NVIDIA RTX SDKs (DLSS) | nvidia-rtx20plus | OfficialDownload |
+| `kcddlss-nvidia` | 2.0.5 | mrtaxerman | `KCDDLSS-2.0.5.7z` | 38,326,328 | `c3f1cb331f79d1f359fd330019fddbdd576720ec918a28107755d0ede596aa8e` | Unlicense; MIT (UAL) | nvidia-rtx20plus | OfficialDownload |
+| `nvidia-dlss-runtime` | 310.9.1 | NVIDIA Corporation | `ngx_dlss_demo_windows.zip` | 84,484,111 | `21c0511c6b45e80c9d0338f504f4f986d261d52050f7fe2af480e3c42581fc35` | NVIDIA RTX SDKs License (proprietary; direct official download, not redistributed by us) | nvidia-rtx20plus | OfficialDownload |
 | `kcddlss-amd` | 2.0.5 | mrtaxerman | `KCDDLSS-2.0.5-OptiScaler.7z` | 46,561,207 | `d1bc41b059a411b5d342f270c809be065beb0914f02bb35ead0948fcadd2aa75` | Unlicense; MIT (UAL); archive also contains GPL-3.0 OptiScaler which is NOT extracted | amd-rdna2plus | OfficialDownload |
 | `amdnr-main` | 0.3.5.8.32 | 3zwr1 et al. | `AMDNR-v0.3.5.8.32.zip` | 451,275,821 | `007cdf3ce4054096ec39b918c8a1ebd6c798757d0f5ebeb74ff8d55d621a5b6f` | Mixed; repo GPL-3.0, archive `Licenses/AMDNR_NOTICE.txt` + component licences | amd-rdna2plus | OfficialDownload |
 | `amdnr-mochi` | 0.1.1 | AMDNR / mochizuki0323 | `AMDNR-Mochi-0.1.1-component.zip` | 126,760,892 | `60649599ea2cf897e217b961668d3c129a54a87d6688ce14ee1952c9143e04ae` | Mochi / FidelityFX FSR1 / RenoDX notices in archive `Licenses/` | amd-rdna2plus | OfficialDownload |
@@ -37,9 +38,13 @@ in [LICENSE-AUDIT.md](LICENSE-AUDIT.md).
 ### Key deployed files with pinned SHA-256
 
 `kcddlss-nvidia` → `Bin\Win64\`: `KCDDLSS.asi` (242,176 B) `a8cd4366bc0f455734b070191158624b04f75cfc5ca565eff75709fb4047477c`;
-`nvngx_dlss.dll` (58,956,912 B) `3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983`;
 `version.dll` (2,435,816 B) `57ec56390c92a18b82f58855e63c93985e254d1e29d5f75cbc28dc08f96c8a12`;
 `Ultimate-ASI-Loader-LICENSE.txt` (1,088 B); `NVIDIA-DLSS-LICENSE.txt` (26,727 B). `KCDDLSS.ini` is generated.
+The `nvngx_dlss.dll` inside the KCDDLSS archive is NOT extracted.
+
+`nvidia-dlss-runtime` → `Bin\Win64\`: `nvngx_dlss.dll` (58,956,912 B)
+`3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983`, extracted from NVIDIA's official
+`ngx_dlss_demo_windows.zip` (`DLSS_Sample_App/bin/ngx_dlss_demo/nvngx_dlss.dll`).
 
 `amdnr-main` → `Bin\Win64\AMDNR\` (406 files): `OptiScaler.dll` (41,822,320 B) `09402ef79741bd456297233c56922ef893a1b9d19b7b4037bc1287930d057538`;
 `OptiScaler.ini` (patched), `LICENSE`, `Licenses\*`, `OptiScaler\amd_fidelityfx_upscaler_dx12.dll` (57,664,272 B),

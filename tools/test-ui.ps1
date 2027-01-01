@@ -1,7 +1,7 @@
 # Runs the automated GUI (FlaUI/UIA) tests against a real application process.
 # Requirements: Windows desktop session, .NET 10 SDK, the built/published application, the real Kingdom Come: Deliverance
-# 1.9.8 binaries (used only as an isolated fixture copy) and a cached official KCDDLSS-2.0.5.7z archive
-# (override with KCDNE_UI_CACHE_ARCHIVE). Tests never touch the real game folder or the user's real app data.
+# 1.9.8 binaries (used only as an isolated fixture copy) and cached official KCDDLSS-2.0.5.7z + NVIDIA DLSS SDK archives
+# (override with KCDNE_UI_CACHE_ARCHIVE / KCDNE_UI_DLSS_SDK_ARCHIVE). Tests never touch the real game folder or app data.
 # Usage: powershell -ExecutionPolicy Bypass -File tools\test-ui.ps1 [-Configuration Release] [-ExePath <path>]
 param(
     [string]$Configuration = 'Release',

@@ -64,7 +64,7 @@ tools\start-here.ps1      # environment check + portability + build + tests + ne
 tools\build.ps1
 tools\test.ps1            # 171 non-GUI tests (no game/GPU/internet), TRX + artifacts/test-results/summary.json
 tools\test-ui.ps1         # 9 FlaUI tests; needs desktop, built/published EXE, real 1.9.8 game binaries (fixture copy),
-                          # cached KCDDLSS-2.0.5.7z (KCDNE_UI_CACHE_ARCHIVE overrides)
+                          # cached KCDDLSS-2.0.5.7z + NVIDIA DLSS SDK ngx_dlss_demo_windows-310.9.1.zip (KCDNE_UI_CACHE_ARCHIVE / KCDNE_UI_DLSS_SDK_ARCHIVE override)
 tools\publish.ps1         # tests + single-file EXE + portable + AMD pack + NVIDIA pack + SBOM + SHA256SUMS
 tools\verify-release.ps1  # forbidden contents, checksums, SBOM, EXE ProductVersion == KcdNeuralVersion
 tools\verify-portability.ps1

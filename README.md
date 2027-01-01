@@ -50,8 +50,8 @@ or the authors of the community components. All credits belong to them — see [
 ## Features
 
 - **One app for NVIDIA and AMD** — the backend is chosen automatically from the GPU vendor/device ID.
-- **NVIDIA backend:** native DLSS Super Resolution and DLAA through KCDDLSS 2.0.5; the NGX runtime is loaded from the
-  installed NVIDIA driver. No OptiScaler or AMDNR is installed for NVIDIA profiles.
+- **NVIDIA backend:** native DLSS Super Resolution and DLAA through KCDDLSS 2.0.5; the NGX core and DLSS
+  runtime (`nvngx_dlss.dll`) are obtained from NVIDIA's driver and NVIDIA's official GitHub release. No OptiScaler or AMDNR is installed for NVIDIA profiles.
 - **AMD backend:** AMDNR 0.3.5.8.32 as the provider, FSR 4.1.2 through the DX11→DX12 bridge, and Mochi 0.1.1 neural
   rendering (Before Upscaling, After Upscaling, Foveated) when you provide your own model weights.
 - **Frame Generation is always OFF** — it is not installed, not extracted and rejected by manifest validation.
@@ -219,8 +219,10 @@ such as `Mode` are written by the installer; you do not need to edit them by han
 
 ## NVIDIA DLSS and DLAA
 
-- Components downloaded from official sources and verified: **KCDDLSS 2.0.5**, **Ultimate ASI Loader 10.0.2** (as
-  `version.dll`) and **NVIDIA DLSS 310.9.1** (`nvngx_dlss.dll`, taken from the official KCDDLSS package). The
+- Components downloaded from official sources and verified: **KCDDLSS 2.0.5** (The Unlicense; also supplies
+  **Ultimate ASI Loader 10.0.2** as `version.dll` and the NVIDIA license text) and **NVIDIA DLSS 310.9.1**
+  (`nvngx_dlss.dll`), downloaded **directly from NVIDIA's official GitHub release** `NVIDIA/DLSS` v310.9.1
+  (`ngx_dlss_demo_windows.zip`). The `nvngx_dlss.dll` copy inside the KCDDLSS archive is not extracted, and the
   `FrameGeneration` folder is never extracted.
 - Installed files: `KCDDLSS.asi`, `nvngx_dlss.dll`, `version.dll`, generated `KCDDLSS.ini` and license texts.
 - The NGX core is loaded from the installed NVIDIA driver (`_nvngx.dll`). Runtime diagnostics expect log lines such as
@@ -343,7 +345,7 @@ CPU, resolution and settings. No gameplay benchmark numbers are claimed.
 
 Requirements: Windows x64, .NET 10 SDK and optionally Git. No Visual Studio, admin rights or game installation are
 required for building and for the 171 automated non-GUI tests. GUI (FlaUI) tests additionally need a desktop session,
-the real 1.9.8 game binaries for an isolated fixture copy and a cached official `KCDDLSS-2.0.5.7z` archive.
+the real 1.9.8 game binaries for an isolated fixture copy and a cached official `KCDDLSS-2.0.5.7z` and NVIDIA DLSS SDK `ngx_dlss_demo_windows-310.9.1.zip` archives.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\start-here.ps1      # environment, build, tests, next steps

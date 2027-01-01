@@ -6,8 +6,9 @@ How to install and verify native NVIDIA DLSS Super Resolution / DLAA with KCD Ne
 
 - NVIDIA GeForce RTX 20-series or newer. Hardware-verified on RTX 3070 only; other RTX models are expected compatible
   but not tested by this project.
-- A recent NVIDIA driver that provides the NGX runtime (`_nvngx.dll`) and DLSS. KCDDLSS 2.0.5 loads NGX from the
-  installed driver; no NVIDIA SDK download is performed by the app.
+- A recent NVIDIA driver that provides the NGX core (`_nvngx.dll`). KCDDLSS 2.0.5 loads the NGX core from the
+  installed driver; the DLSS runtime `nvngx_dlss.dll` is downloaded by the user directly from NVIDIA's official
+  `NVIDIA/DLSS` GitHub release.
 - Kingdom Come: Deliverance 1.9.8 (Steam supported; GOG/Epic experimental).
 - No .NET runtime installation is needed for the release EXE.
 
@@ -18,7 +19,8 @@ SHA-256, and extracts only the documented files:
 
 | Component | Version | Archive | Extracted into `Bin\Win64` |
 |---|---|---|---|
-| KCDDLSS (NVIDIA package) | 2.0.5 | `KCDDLSS-2.0.5.7z` | `KCDDLSS.asi`, `nvngx_dlss.dll` (NVIDIA DLSS 310.9.1), `version.dll` (Ultimate ASI Loader 10.0.2), `Ultimate-ASI-Loader-LICENSE.txt`, `NVIDIA-DLSS-LICENSE.txt` |
+| KCDDLSS (NVIDIA package) | 2.0.5 | `KCDDLSS-2.0.5.7z` | `KCDDLSS.asi`, `version.dll` (Ultimate ASI Loader 10.0.2), `Ultimate-ASI-Loader-LICENSE.txt`, `NVIDIA-DLSS-LICENSE.txt` (the archive's `nvngx_dlss.dll` is not extracted) |
+| NVIDIA DLSS runtime | 310.9.1 | `ngx_dlss_demo_windows.zip` from NVIDIA's official `NVIDIA/DLSS` release | `nvngx_dlss.dll` only |
 | Generated | — | — | `KCDDLSS.ini` |
 
 `KCDDLSS.ini` is generated/patched by the app: `Mode`, `Preset` (Transformer/CNN), `Sharpness`,

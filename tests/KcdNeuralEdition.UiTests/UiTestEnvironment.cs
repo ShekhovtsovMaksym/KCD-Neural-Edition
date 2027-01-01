@@ -21,7 +21,9 @@ public sealed class UiTestEnvironment : IDisposable
     public string AltGameRoot { get; }
     public string ExePath { get; }
     public string SettingsPath => Path.Combine(DataDir, "settings.json");
-    public bool CacheAvailable { get; }
+    public bool KcddlssCacheAvailable { get; }
+    public bool DlssSdkCacheAvailable { get; }
+    public bool CacheAvailable => KcddlssCacheAvailable && DlssSdkCacheAvailable;
     public bool GameBinariesAvailable { get; }
     public bool CanRun => CacheAvailable && GameBinariesAvailable && File.Exists(ExePath);
 
@@ -51,21 +53,27 @@ public sealed class UiTestEnvironment : IDisposable
             ? overridden
             : File.Exists(artifact) ? artifact : bin;
 
-        CacheAvailable = true;
+        KcddlssCacheAvailable = true;
+        DlssSdkCacheAvailable = true;
         if (seedCache)
         {
-            var archive = FindCachedArchive();
-            if (archive is null)
-            {
-                CacheAvailable = false;
-            }
-            else
-            {
-                var cacheDir = Path.Combine(DataDir, "cache", "components", "kcddlss-nvidia");
-                Directory.CreateDirectory(cacheDir);
-                File.Copy(archive, Path.Combine(cacheDir, "KCDDLSS-2.0.5.7z"), overwrite: true);
-            }
+            KcddlssCacheAvailable = SeedCache("kcddlss-nvidia", "KCDDLSS-2.0.5.7z", "KCDNE_UI_CACHE_ARCHIVE");
+            // The NVIDIA DLSS runtime is a separate official component (NVIDIA/DLSS release v310.9.1).
+            DlssSdkCacheAvailable = SeedCache("nvidia-dlss-runtime", "ngx_dlss_demo_windows-310.9.1.zip", "KCDNE_UI_DLSS_SDK_ARCHIVE");
         }
+    }
+
+    private bool SeedCache(string componentId, string fileName, string envVar)
+    {
+        var archive = FindCachedArchive(componentId, fileName, envVar);
+        if (archive is null)
+        {
+            return false;
+        }
+        var cacheDir = Path.Combine(DataDir, "cache", "components", componentId);
+        Directory.CreateDirectory(cacheDir);
+        File.Copy(archive, Path.Combine(cacheDir, fileName), overwrite: true);
+        return true;
     }
 
     public void WriteSettings(bool offline = false, string language = "en", string? gamePath = null)
@@ -113,12 +121,12 @@ public sealed class UiTestEnvironment : IDisposable
         return AppSession.Launch(psi);
     }
 
-    private static string? FindCachedArchive()
+    private static string? FindCachedArchive(string componentId, string fileName, string envVar)
     {
-        var env = Environment.GetEnvironmentVariable("KCDNE_UI_CACHE_ARCHIVE");
+        var env = Environment.GetEnvironmentVariable(envVar);
         if (!string.IsNullOrWhiteSpace(env) && File.Exists(env)) return env;
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var candidate = Path.Combine(local, "KCD-Neural-Edition", "cache", "components", "kcddlss-nvidia", "KCDDLSS-2.0.5.7z");
+        var candidate = Path.Combine(local, "KCD-Neural-Edition", "cache", "components", componentId, fileName);
         return File.Exists(candidate) ? candidate : null;
     }
 
