@@ -43,7 +43,7 @@ jobs:
         run: ./tools/verify-release.ps1
 
       - name: Upload public release candidate files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-candidate
           path: |
@@ -56,7 +56,7 @@ jobs:
           retention-days: 14
 
       - name: Upload internal hardware test packs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hardware-test-packs
           path: |
