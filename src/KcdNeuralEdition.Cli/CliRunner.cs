@@ -397,7 +397,7 @@ public static class CliRunner
                 var at = spec.LastIndexOf('@');
                 if (at <= 0 || at == spec.Length - 1)
                 {
-                    human.WriteLine("Invalid --skip-update value. Use id@version, for example app@0.1.0-alpha.3.");
+                    human.WriteLine("Invalid --skip-update value. Use id@version, for example app@0.1.0-alpha.4.");
                     return CommandOutcome.From(ExitCodes.InvalidArguments, new { success = false, exitCode = ExitCodes.InvalidArguments, error = "Invalid id@version." });
                 }
                 var id = spec[..at];

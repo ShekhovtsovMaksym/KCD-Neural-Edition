@@ -64,7 +64,7 @@ from a real run, update the regex, and keep the analyzer's criteria strict (no "
 4. Commit, tag `v<version>`, push the branch and tag. Push/tag does **not** publish a Release.
 5. Run the `release-preparation` workflow manually (read-only) to verify artifacts on CI.
 6. Only after the owner's explicit decision and all checks are green, a maintainer runs `publish-release` manually with
-   the tag and `PUBLISH` confirmation. Alpha/beta/rc versions are marked pre-release. Verify hashes after publication.
+   the tag and `PUBLISH` confirmation. Alpha/beta/rc versions are normally marked pre-release (owner may publish an alpha as Latest for visibility). Verify hashes after publication.
 7. Keep raw hardware evidence, logs, backups and reference installations outside Git; they are not deliverables.
 
 ## Known maintenance risks

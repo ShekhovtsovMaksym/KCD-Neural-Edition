@@ -1,24 +1,24 @@
-# KCD Neural Edition v0.1.0-alpha.3 — Release Notes
+# KCD Neural Edition v0.1.0-alpha.4 — Release Notes
 
-**Status: alpha pre-release.** This is not a stable release. The release is provided for testing and community feedback.
-The application EXE is **unsigned**; Windows SmartScreen may warn on first launch.
+**Status: alpha.** This is an alpha build for testing and community feedback, not a stable release. It is published as
+the latest visible GitHub Release so users can find it easily; the alpha status remains. The application EXE is
+**unsigned**; Windows SmartScreen may warn on first launch.
 
 KCD Neural Edition is a free, open-source (MIT) Windows desktop installer and manager that adds modern upscaling and
 (where supported) neural rendering to **Kingdom Come: Deliverance** (2018, DX11) with one application for NVIDIA GeForce
 RTX and AMD Radeon. Frame Generation is always OFF.
 
-Alpha.3 is the public-repository release over alpha.2: documentation, branding, screenshots, CI and repository
-templates were finalized for public development, and the NVIDIA DLSS runtime is now downloaded directly from NVIDIA's
-official `NVIDIA/DLSS` release instead of being extracted from the KCDDLSS archive (the resulting `nvngx_dlss.dll` is
-byte-identical to the hardware-tested file).
+Alpha.4 records the owner's hardware confirmation of the AMD backend on a physical **Radeon RX 9070** and republishes
+the alpha with that status. Application logic is unchanged from alpha.3 (which itself moved the NVIDIA DLSS runtime
+download directly to NVIDIA's official release).
 
 ## Assets in this Release
 
 | File | Description |
 |---|---|
-| `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe` | Self-contained single-file WPF application with built-in CLI (no .NET runtime installation needed) |
-| `KCD-Neural-Edition-v0.1.0-alpha.3-portable.zip` | Same EXE in portable mode (`portable.flag`: data kept next to the EXE), README (EN/RU/FR), CHANGELOG, LICENSE, notices, third-party license texts |
-| `KCD-Neural-Edition-v0.1.0-alpha.3-sbom.json` | Software bill of materials for this release |
+| `KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe` | Self-contained single-file WPF application with built-in CLI (no .NET runtime installation needed) |
+| `KCD-Neural-Edition-v0.1.0-alpha.4-portable.zip` | Same EXE in portable mode (`portable.flag`: data kept next to the EXE), README (EN/RU/FR), CHANGELOG, LICENSE, notices, third-party license texts |
+| `KCD-Neural-Edition-v0.1.0-alpha.4-sbom.json` | Software bill of materials for this release |
 | `SHA256SUMS.txt` | SHA-256 checksums of the release artifacts |
 | `RELEASE-NOTES.md` | This document |
 
@@ -37,19 +37,20 @@ action and verified by SHA-256; user-provided model weights are imported locally
 ## Hardware testing status in this release
 
 - **NVIDIA GeForce RTX 3070 8 GB — HARDWARE VERIFIED** (main menu, 1920×1080 display, 1000 frames per run, 0 errors).
-  Through the alpha.2 installer (application code unchanged in alpha.3): DLSS Quality, DLAA, Ultra Quality, Balanced,
-  Performance, Ultra Performance, Custom CNN Quality and Custom CNN DLAA all reached Diagnostics `RuntimeVerified 8/8`.
-  This result applies to the RTX 3070 only; other RTX models are EXPECTED COMPATIBLE — NOT TESTED.
-- **AMD Radeon RX 9070 16 GB — HARDWARE VERIFIED only in the earlier private reference integration** (main menu only)
-  for the original modification and neural rendering. **This installer's AMD backend is SOFTWARE TESTED**: the real
-  official archives install, verify and uninstall 3,260 files; AMD GPU-override checks pass. A physical RX 9070
-  regression test of this installer has **not** been performed yet — treat AMD installer support as awaiting hardware
-  verification. Radeon RX 6000/7000 are EXPERIMENTAL.
+  Through the alpha.2 installer (application logic unchanged): DLSS Quality, DLAA, Ultra Quality, Balanced, Performance,
+  Ultra Performance, Custom CNN Quality and Custom CNN DLAA all reached Diagnostics `RuntimeVerified 8/8`. This applies
+  to the RTX 3070 only; other RTX models are EXPECTED COMPATIBLE — NOT TESTED.
+- **AMD Radeon RX 9070 16 GB — HARDWARE VERIFIED with this installer** (owner hardware test, 2027-01-01: the alpha.3
+  installer works on physical RX 9070 hardware). The original modification and neural rendering were also verified
+  earlier in the private reference integration (main menu only), and the installer backend is SOFTWARE TESTED with the
+  real official archives (3,260 files install/verify/uninstall). Detailed profile/driver logs of the owner's RX 9070 run
+  are not yet archived in the repository. Other Radeon models (RX 6000/7000, other RX 9000) remain EXPERIMENTAL.
 - **NVIDIA DLSS 5 Neural Rendering** is UNSUPPORTED by this project on all GPUs: no NVIDIA neural runtime, mirror, stub
-  or extracted weights are distributed. GTX 10/16, Intel GPUs and older cards are UNSUPPORTED.
+  or extracted weights are distributed. Community RTX 40/RTX 50 mods rely on leaked/patched proprietary NVIDIA binaries
+  and are not integrated. GTX 10/16, Intel GPUs and older cards are UNSUPPORTED.
 
 See the README compatibility matrix and `docs/18-nvidia-hardware-testing.md` / `docs/19-amd-hardware-testing.md` for
-details and limits (main-menu measurements, not gameplay benchmarks; no guaranteed FPS gains).
+details and limits (no gameplay benchmarks; no guaranteed FPS gains).
 
 ## NVIDIA functionality
 
@@ -70,8 +71,9 @@ details and limits (main-menu measurements, not gameplay benchmarks; no guarante
 - Profiles: `amd-fsr-only` (FSR 4.1.2, no weights), `amd-quality` (Mochi Before Upscaling, needs weights),
   `amd-foveated` (Foveated Before Upscaling, needs weights), `amd-after-upscaling` (After Upscaling, needs weights),
   `amd-custom`.
+- Hardware status: HARDWARE VERIFIED on Radeon RX 9070 with this installer (owner hardware test 2027-01-01).
 
-## Optional Neural Rendering requirements
+## Optional Neural Rendering requirements (AMD)
 
 - AMD neural-rendering profiles require **user-provided** Mochi 0.1.1 model weights (four `.bin` files). They are not
   included or downloaded by the app. Use Import Neural Model (`--import-weights <folder>`) or choose Install FSR Only.
@@ -80,7 +82,8 @@ details and limits (main-menu measurements, not gameplay benchmarks; no guarante
 
 ## Installation
 
-1. Verify the downloaded EXE against `SHA256SUMS.txt` (for example `Get-FileHash .\KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe -Algorithm SHA256`).
+1. Verify the downloaded EXE against `SHA256SUMS.txt` (for example
+   `Get-FileHash .\KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe -Algorithm SHA256`).
 2. Run the EXE. Accept the SmartScreen prompt only after verifying the checksum (the EXE is unsigned).
 3. Confirm the detected game, GPU and recommended profile on the Dashboard, press **Quick Install** or open **Install**
    for the full wizard, and confirm.
@@ -95,34 +98,26 @@ Use the GUI (**Backup & Restore → Restore original game**, or Dashboard → Un
 still unchanged are removed; pre-existing files are restored from verified backups; user-modified and unknown files are
 kept and reported.
 
-## What changed since alpha.2
+## What changed since alpha.3
 
-- Public GitHub repository structure: issue templates, PR template, code of conduct, Dependabot, `.gitattributes`.
-- New public guides (development setup, building from source, hardware testing, AMD/NVIDIA setup) and
-  `tools/start-here.ps1` / `tools/start-here.cmd`.
-- CI workflows split into build, tests, manual read-only release preparation and an explicit, confirmation-gated
-  publication workflow (pre-release for alpha). No automatic publication on push/tags.
-- Reworked README in English, Russian and French; original banner/social preview; fresh screenshots without personal paths.
-- No third-party binaries or model weights are bundled. The NVIDIA DLSS runtime (`nvngx_dlss.dll` 310.9.1) is
-  downloaded by the user straight from NVIDIA's official GitHub release (`NVIDIA/DLSS` v310.9.1); KCDDLSS 2.0.5
-  supplies only its Unlicense/MIT files (`KCDDLSS.asi`, `version.dll`, licence texts). AMD components are downloaded
-  from their official upstream AMDNR releases. Nothing inside downloaded archives is executed.
-- Internal machine-specific reports and old screenshots were removed from the public tree; local source history was
-  preserved outside the public repository.
-- `tools/verify-portability.ps1` extended to documentation and workflow guards; `tools/check-environment.ps1` marks
-  Git/GPU/game as optional.
-- 171 non-GUI tests pass (includes a unit test enforcing non-redistributable components and official repository
-  download URLs only).
+- AMD Radeon RX 9070 status upgraded to **HARDWARE VERIFIED with this installer** following the owner's successful
+  hardware test of alpha.3 on 2027-01-01 (documented as an owner report; detailed logs pending archive).
+- Documentation updated for the public repository, published Releases, GitHub Actions verification and the RX 9070
+  result.
+- CI maintenance: `global.json` pins .NET 10 SDK selection; `tools/publish.ps1` quotes MSBuild property arguments for
+  PowerShell 7; manual release workflows renamed to `release-preparation.yml` and `publish-release-manual.yml`.
+- Version bump only; no application logic changes since alpha.3. 171 non-GUI tests pass.
 
 ## Known issues
 
 - The EXE is unsigned; SmartScreen can warn. Verify `SHA256SUMS.txt`.
-- AMD installer backend has not been re-tested on physical AMD hardware in alpha.2/alpha.3.
+- Other Radeon models (RX 6000/7000, other RX 9000) remain EXPERIMENTAL and untested by this project; RX 9070
+  verification does not generalize to them.
 - CLI output is English; the GUI is localized in English, Russian and French.
 - The update check only reports/skips; it never downloads or applies updates automatically (by design).
 - Mochi 0.1.1 does not reduce network size for NR Resolution below 100%; foveated NR is the lighter option.
 - Gameplay benchmarks are not claimed; NVIDIA hardware evidence is from the main menu as documented.
-- No Intel or GeForce GTX backend.
+- No Intel or GeForce GTX backend; NVIDIA DLSS 5 Neural Rendering is not supported.
 - Full list: `docs/17-known-issues.md`.
 
 ## Third-party credits and licenses
@@ -140,8 +135,8 @@ and open licensing questions.
 `SHA256SUMS.txt` lists the SHA-256 checksum of every Release asset. On Windows PowerShell:
 
 ```powershell
-Get-FileHash .\KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe -Algorithm SHA256
+Get-FileHash .\KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
-Both values must match. The source revision is the tagged commit `v0.1.0-alpha.3`.
+Both values must match. The source revision is the tagged commit `v0.1.0-alpha.4`.

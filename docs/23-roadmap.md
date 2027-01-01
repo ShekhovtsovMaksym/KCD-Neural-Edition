@@ -11,8 +11,8 @@
 
 ## Before stable 0.2.0
 
-1. **AMD RX 9070 regression test** with `KCD-Neural-Edition-v0.1.0-alpha.1-amd-test.zip`; record results in
-   `docs/19-amd-hardware-testing.md`, fix anything found.
+1. **AMD RX 9070 regression test** — owner-confirmed on 2027-01-01: the alpha.3 installer works on physical RX 9070
+   (HARDWARE VERIFIED; archive detailed profile/driver logs in `docs/19-amd-hardware-testing.md` when available).
 2. **Independent audit** of code, licensing (`docs/LICENSE-AUDIT.md` open questions) and distribution.
 3. **Community hardware reports**: RTX 20/40/50, RX 7000/6000; update compatibility labels and measured resolutions.
 4. **Gameplay benchmarks** (optional, clearly labeled) instead of main-menu observations only.

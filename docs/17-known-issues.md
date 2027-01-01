@@ -1,4 +1,4 @@
-# 17. Known Issues and Limitations (alpha.3)
+# 17. Known Issues and Limitations (alpha.4)
 
 ## Product limitations
 
@@ -7,10 +7,12 @@
    hosts, DX12/OptiScaler or Magpie hosts) but are not KCDDLSS/DX11 compatible, not verified in KCD, and not
    licence-clean for this installer. No NVIDIA neural runtime is downloaded or bundled; `nvidia-nr-experimental` stays
    non-installable. Research: [NVIDIA-NEURAL-RENDERING-RESEARCH.md](NVIDIA-NEURAL-RENDERING-RESEARCH.md).
-2. **AMD physical re-test of this installer is pending.** The alpha.2/alpha.3 AMD backend is SOFTWARE TESTED: integration
-   tests, real official-archive install/verify/uninstall in software (3,260 files), GUI AMD-mock preflight/cancel flows
-   and the earlier reference integration evidence. Physical RX 9070 regression with this installer awaits hardware
-   testing — see [HARDWARE-TESTING.md](HARDWARE-TESTING.md) and [19-amd-hardware-testing.md](19-amd-hardware-testing.md).
+2. **AMD RX 9070 installer run is owner-confirmed.** The alpha.3 installer worked on physical Radeon RX 9070 hardware
+   (owner report, 2027-01-01) — status HARDWARE VERIFIED; detailed profile/driver logs are not yet archived. The AMD
+   backend is also SOFTWARE TESTED: integration tests, real official-archive install/verify/uninstall in software
+   (3,260 files), GUI AMD-mock preflight/cancel flows and the earlier reference integration evidence. See
+   [HARDWARE-TESTING.md](HARDWARE-TESTING.md) and [19-amd-hardware-testing.md](19-amd-hardware-testing.md). Other Radeon
+   models remain experimental and are not guaranteed.
 3. **AMD hardware coverage caveat.** Earlier NR timings (~7.2 ms before, ~29.8 ms after, ~4.56 ms foveated) are RX 9070
    main-menu measurements from the separate reference integration, not from this installer. Other Radeon models are
    experimental and not guaranteed.

@@ -1,9 +1,8 @@
 # 15. GitHub Publication
 
-KCD Neural Edition is prepared for publication as a public open-source repository (publication is pending GitHub
-authentication; the target URL is configured as `origin`, nothing has been pushed yet):
+KCD Neural Edition is published as a public open-source repository:
 
-- Repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition>
+- Repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition> (PUBLIC)
 - Default branch: `main`
 - License: MIT (own source code and documentation only)
 - Language: English is the primary language; Russian and French README translations are maintained.
@@ -30,7 +29,7 @@ backup archives. `tools/verify-portability.ps1`, `tools/verify-release.ps1`, `.g
   files and internal test packs as workflow artifacts. It never creates a GitHub Release.
 - `publish-release-manual.yml` (manual only, `contents: write`): requires an existing tag matching `v<KcdNeuralVersion>` and the
   literal confirmation `PUBLISH`. It attaches only user-facing files: EXE, portable ZIP, SBOM, `SHA256SUMS.txt`,
-  `RELEASE-NOTES.md`. Alpha/beta/rc versions are published as pre-releases. Internal AMD/NVIDIA test packs are never
+  `RELEASE-NOTES.md`. Alpha/beta/rc versions are normally pre-releases; the owner may publish an alpha as Latest for visibility (alpha.4 is published this way and clearly marked alpha). Internal AMD/NVIDIA test packs are never
   attached.
 - No push, tag or pull request publishes a Release automatically. Public binary Release publication requires the owner's
   explicit decision and is first prepared as a Draft Release.
@@ -53,7 +52,7 @@ backup archives. `tools/verify-portability.ps1`, `tools/verify-release.ps1`, `.g
 3. Commit, tag `v<version>` and push the branch and tag. Tag push does not publish anything.
 4. Start the `release-preparation` workflow manually and confirm all jobs pass.
 5. With the owner's explicit approval, start `publish-release` manually with the tag and `PUBLISH` confirmation.
-6. Verify the Release assets and `SHA256SUMS.txt`, and that it is marked as pre-release for alpha/beta/rc.
+6. Verify the Release assets and `SHA256SUMS.txt`, and the intended pre-release/latest state (alpha.4 is Latest while clearly marked alpha).
 7. Never attach game files, third-party binaries/archives, weights, logs, backups or internal test packs to a Release.
 
 ## Clean-clone verification after publication

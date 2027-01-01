@@ -7,7 +7,7 @@
 [![Платформа: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#системные-требования)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](#сборка-из-исходников)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Статус: alpha](https://img.shields.io/badge/status-0.1.0--alpha.3-orange.svg)](CHANGELOG.md)
+[![Статус: alpha](https://img.shields.io/badge/status-0.1.0--alpha.4-orange.svg)](CHANGELOG.md)
 [![Последний релиз](https://img.shields.io/github/v/release/ShekhovtsovMaksym/KCD-Neural-Edition?include_prereleases&label=release)](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/releases)
 [![Сборка](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/build.yml)
 [![Тесты](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/tests.yml)
@@ -17,10 +17,10 @@ KCD Neural Edition — бесплатный открытый Windows-устан�
 NVIDIA DLSS Super Resolution и DLAA для GeForce RTX, а также AMDNR с FSR 4 (и опциональным neural rendering) для
 Radeon.
 
-> **Статус: alpha (`0.1.0-alpha.3`).** Это предварительная версия для тестирования и отзывов сообщества, а не стабильный
-> релиз. NVIDIA DLSS/DLAA аппаратно проверены на GeForce RTX 3070. AMD-часть установщика проверена программными
-> тестами с реальными официальными архивами; физическая перепроверка на Radeon RX 9070 ещё не выполнена. Перед
-> установкой прочитайте [таблицу совместимости](#таблица-совместимости).
+> **Статус: alpha (`0.1.0-alpha.4`).** Это alpha-релиз для тестирования и отзывов сообщества, а не стабильная версия.
+> NVIDIA DLSS/DLAA аппаратно проверены на GeForce RTX 3070. AMD-часть установщика аппаратно проверена на Radeon
+> RX 9070 (проверка владельцем установщика alpha.3, 2027-01-01) и покрыта программными тестами с реальными
+> официальными архивами. Перед установкой прочитайте [таблицу совместимости](#таблица-совместимости).
 
 [Скачать](../../releases) · [Установка](#установка) · [Совместимость](#таблица-совместимости) · [Решение проблем](#решение-проблем) · [Сборка из исходников](#сборка-из-исходников)
 
@@ -93,7 +93,7 @@ KCD Neural Edition делает эту работу за вас:
 
 ## Быстрый старт
 
-1. Скачайте `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe` на странице [Releases](../../releases).
+1. Скачайте `KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe` на странице [Releases](../../releases).
 2. Запустите файл. EXE автономный: **устанавливать .NET не нужно**. Windows SmartScreen может предупредить, так как
    alpha-сборка не подписана — сверьте SHA-256 с `SHA256SUMS.txt` перед запуском.
 3. Главный экран покажет найденную игру, видеокарту, дисплей и рекомендованный профиль.
@@ -134,7 +134,7 @@ KCD Neural Edition делает эту работу за вас:
 | NVIDIA GeForce RTX 40 | EXPECTED COMPATIBLE — NOT TESTED | EXPECTED COMPATIBLE — NOT TESTED | UNSUPPORTED | UNSUPPORTED |
 | NVIDIA GeForce RTX 50 | EXPECTED COMPATIBLE — NOT TESTED | EXPECTED COMPATIBLE — NOT TESTED | UNSUPPORTED | UNSUPPORTED (DLSS 5 NR не предлагается) |
 | GeForce GTX 10 / 16 | UNSUPPORTED | UNSUPPORTED | UNSUPPORTED | UNSUPPORTED |
-| AMD Radeon RX 9070 (16 ГБ, RDNA 4) | UNSUPPORTED | UNSUPPORTED | **HARDWARE VERIFIED** в прежней эталонной интеграции (только главное меню); **SOFTWARE TESTED** в этом установщике | **HARDWARE VERIFIED** в прежней эталонной интеграции (только главное меню, нужны свои веса); **SOFTWARE TESTED** в этом установщике |
+| AMD Radeon RX 9070 (16 ГБ, RDNA 4) | UNSUPPORTED | UNSUPPORTED | **HARDWARE VERIFIED** этим установщиком (аппаратная проверка владельцем 2027-01-01) и в прежней эталонной интеграции (только главное меню) | **HARDWARE VERIFIED** этим установщиком (аппаратная проверка владельцем 2027-01-01, нужны свои веса) и в прежней эталонной интеграции (только главное меню) |
 | AMD Radeon RX 9000 (другие модели) | UNSUPPORTED | UNSUPPORTED | EXPERIMENTAL | EXPERIMENTAL (нужны свои веса) |
 | AMD Radeon RX 7000 | UNSUPPORTED | UNSUPPORTED | EXPERIMENTAL | EXPERIMENTAL (нужны свои веса) |
 | AMD Radeon RX 6000 | UNSUPPORTED | UNSUPPORTED | EXPERIMENTAL | EXPERIMENTAL (нужны свои веса) |
@@ -144,10 +144,11 @@ KCD Neural Edition делает эту работу за вас:
 
 - Результат RTX 3070 относится только к этой карте и не доказывает поддержку всех моделей RTX. Аппаратные запуски
   выполнялись на дисплее 1920×1080 в главном меню (игровые FPS-бенчмарки не заявляются).
-- Для Radeon RX 9070 исходная графическая модификация и neural rendering были проверены ранее в отдельной эталонной
-  интеграции (только главное меню, дисплей 4K). Backend установщика alpha.2/alpha.3 проверен с реальными официальными
-  архивами на тестовом ПК с RTX 3070 (3 260 файлов установлено, проверено и удалено) и с подменой GPU; на физической
-  RX 9070 он **ещё не перепроверялся**. Считайте поддержку AMD-установщика ожидающей аппаратной регрессии.
+- Для Radeon RX 9070 владелец 2027-01-01 подтвердил, что установщик alpha.3 работает на физической RX 9070
+  (статус HARDWARE VERIFIED). Исходная графическая модификация и neural rendering также были проверены ранее в
+  отдельной эталонной интеграции (только главное меню, дисплей 4K), а backend установщика прошёл программные тесты с
+  реальными официальными архивами (3 260 файлов установлено, проверено и удалено). Подробные логи профиля/драйвера
+  с RX 9070 в репозитории пока не архивированы.
 - Поддержка AMD RX 6000/7000 экспериментальна и проектом не проверялась.
 - NVIDIA DLSS 5 Neural Rendering не предоставляется этим проектом ни на одной видеокарте. На RTX 30 он не
   поддерживается; профиль `nvidia-nr-experimental` помечен как неподдерживаемый/неустанавливаемый.
@@ -159,8 +160,8 @@ KCD Neural Edition делает эту работу за вас:
 | DLSS Super Resolution | NVIDIA RTX 20+ | HARDWARE VERIFIED на RTX 3070; EXPECTED COMPATIBLE на других RTX 20/30/40/50 |
 | DLAA | NVIDIA RTX 20+ | HARDWARE VERIFIED на RTX 3070; EXPECTED COMPATIBLE на других RTX 20/30/40/50 |
 | FSR 3 | Не предлагается установщиком | UNSUPPORTED |
-| FSR 4 (4.1.2 через мост DX11→DX12) | Профили AMD RDNA 2+ | HARDWARE VERIFIED на RX 9070 в прежней эталонной интеграции; SOFTWARE TESTED в этом установщике; EXPERIMENTAL на RX 6000/7000 |
-| Neural Rendering (Mochi 0.1.1) | Профили AMD RDNA 2+ с весами пользователя | HARDWARE VERIFIED на RX 9070 в прежней эталонной интеграции; SOFTWARE TESTED в этом установщике; EXPERIMENTAL на RX 6000/7000 |
+| FSR 4 (4.1.2 через мост DX11→DX12) | Профили AMD RDNA 2+ | HARDWARE VERIFIED на RX 9070 этим установщиком (проверка владельцем 2027-01-01) и в прежней эталонной интеграции; EXPERIMENTAL на RX 6000/7000 |
+| Neural Rendering (Mochi 0.1.1) | Профили AMD RDNA 2+ с весами пользователя | HARDWARE VERIFIED на RX 9070 этим установщиком (проверка владельцем 2027-01-01) и в прежней эталонной интеграции; EXPERIMENTAL на RX 6000/7000 |
 | Before Upscaling | Размещение neural rendering (`amd-quality`, `amd-foveated`) | Тот же статус, что у Neural Rendering |
 | After Upscaling | Размещение neural rendering (`amd-after-upscaling`) | Тот же статус, что у Neural Rendering |
 | Foveated Neural Rendering | Профиль `amd-foveated` | Тот же статус, что у Neural Rendering |
@@ -245,8 +246,8 @@ KcdNeuralEdition.exe --help
 - Схема работы: `KCDDLSS.asi` загружает `AMDNR\OptiScaler.dll`; AMDNR загружает FSR 4.1.2 из своей папки; мост
   DX11→DX12 предоставляет AMDNR. Профили используют FSR 4.1.2 (`Dx11Upscaler = ffx_12`). FSR 3 не предлагается.
 - В игре: `Insert` открывает оверлей AMDNR; `Home` включает/выключает neural rendering на лету, если он включён в профиле.
-- AMD backend проверен интеграционно с реальными архивами и подменой оборудования. Физическая перепроверка этого
-  установщика на RX 9070 ещё не выполнена — см. [docs/19-amd-hardware-testing.md](docs/19-amd-hardware-testing.md).
+- AMD backend аппаратно проверен на Radeon RX 9070 (проверка владельцем установщика alpha.3, 2027-01-01) и интеграционно
+  проверен с реальными официальными архивами — см. [docs/19-amd-hardware-testing.md](docs/19-amd-hardware-testing.md).
 
 Технические детали: [docs/07-amd-integration.md](docs/07-amd-integration.md) и [docs/AMD-SETUP.md](docs/AMD-SETUP.md).
 
@@ -318,8 +319,8 @@ KcdNeuralEdition.exe --help
 ## Известные проблемы
 
 - NVIDIA DLSS 5 Neural Rendering недоступен на GeForce RTX 30 и не предлагается проектом ни на одной GPU.
-- AMD-часть установщика ещё не перепроверена на физическом AMD-оборудовании в alpha.2/alpha.3; используйте указания из
-  [docs/HARDWARE-TESTING.md](docs/HARDWARE-TESTING.md).
+- AMD-часть установщика аппаратно проверена на Radeon RX 9070 (проверка владельцем, 2027-01-01); другие модели Radeon
+  остаются экспериментальными. Для новых отчётов используйте указания из [docs/HARDWARE-TESTING.md](docs/HARDWARE-TESTING.md).
 - KCDDLSS 2.0.5 не поддерживает произвольный пользовательский масштаб рендера DLSS.
 - Размеры рендера для разрешений, отличных от 1920×1080, являются оценкой по таблице коэффициентов до подтверждения в логе.
 - EXE пока не подписан; Windows SmartScreen может предупреждать.

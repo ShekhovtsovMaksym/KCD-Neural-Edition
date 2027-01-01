@@ -1,28 +1,29 @@
 # PROJECT_STATE — KCD Neural Edition
 
 > Single source of truth for continuing without chat history.
-> Version: `0.1.0-alpha.3` (single source: `KcdNeuralVersion` in `Directory.Build.props`).
-> Target public repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition> (publication prepared locally;
-> remote creation and push are pending GitHub authentication - origin is configured, nothing has been pushed yet).
-> Status: public source tree + release artifacts prepared and verified from a clean local clone; GitHub remote,
-> GitHub Actions and Draft Release are **not yet created** (blocked on GitHub authentication). Binary Release
-> publication additionally requires the owner's explicit decision (manual `publish-release-manual.yml` with `PUBLISH`).
+> Version: `0.1.0-alpha.4` (single source: `KcdNeuralVersion` in `Directory.Build.props`).
+> Public repository: <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition> (PUBLIC, default branch `main`).
+> Status: public source published; GitHub Actions `build`, `tests` and manual `release-preparation` are green; public
+> Release `v0.1.0-alpha.4` is published as **Latest** (alpha status, not a stable release). Previous `v0.1.0-alpha.3`
+> pre-release remains available.
 
-## 1. Current stage - alpha.3
+## 1. Current stage - alpha.4
 
-- Application logic is unchanged from alpha.2 apart from one NVIDIA manifest change: `nvngx_dlss.dll` 310.9.1 is now
-  downloaded directly from NVIDIA's official `NVIDIA/DLSS` v310.9.1 GitHub release (`nvidia-dlss-runtime`) instead of
-  being extracted from the KCDDLSS archive; the DLL is byte-identical (same SHA-256) to the hardware-tested file.
-  KCDDLSS still supplies only its Unlicense/MIT files (`KCDDLSS.asi`, `version.dll`, licence texts).
-- 171 non-GUI tests pass (Unit 131, Integration 33, EndToEnd 7), including a policy test that every third-party component
-  is `redistributable: false` and every download URL points to the official upstream GitHub repository; 9 FlaUI GUI
-  tests pass when their prerequisites exist (desktop session, real 1.9.8 game binaries for an isolated fixture copy,
+- alpha.4 publishes the owner's hardware confirmation that the alpha.3 installer works on a physical **Radeon RX 9070**
+  (2027-01-01). AMD RX 9070 status is now **HARDWARE VERIFIED** on this installer (owner report; detailed profile/driver
+  logs pending archive). Other Radeon models remain EXPERIMENTAL.
+- Version bump only; application logic and manifests are unchanged from alpha.3: `nvngx_dlss.dll` 310.9.1 is downloaded
+  directly from NVIDIA's official `NVIDIA/DLSS` v310.9.1 GitHub release (`nvidia-dlss-runtime`); KCDDLSS supplies only
+  its Unlicense/MIT files (`KCDDLSS.asi`, `version.dll`, licence texts).
+- 171 non-GUI tests pass (Unit 131, Integration 33, EndToEnd 7), including the policy test that every third-party
+  component is `redistributable: false` and every download URL points to the official upstream GitHub repository; 9 FlaUI
+  GUI tests pass when their prerequisites exist (desktop session, real 1.9.8 game binaries for an isolated fixture copy,
   cached official `KCDDLSS-2.0.5.7z` and `ngx_dlss_demo_windows-310.9.1.zip`).
-- Release artifacts for alpha.3 are built locally from the public source with `tools/publish.ps1` and verified with
-  `tools/verify-release.ps1`: `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe`, `-portable.zip`, `-sbom.json`,
+- Release artifacts for alpha.4 are built locally from the public source with `tools/publish.ps1` and verified with
+  `tools/verify-release.ps1`: `KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe`, `-portable.zip`, `-sbom.json`,
   `SHA256SUMS.txt`, `RELEASE-NOTES.md`; internal test packs `-amd-test.zip` / `-nvidia-test.zip` are built too but are
   not public release assets.
-- Exact artifact hashes are recorded in `artifacts/SHA256SUMS.txt` locally and in the draft Release checksums.
+- Exact artifact hashes are recorded in `artifacts/SHA256SUMS.txt` locally and in the Release asset digests.
 
 ## 2. Hardware status (honest labels)
 
@@ -32,7 +33,7 @@
 | NVIDIA GeForce RTX 20/40/50 series | DLSS / DLAA | EXPECTED COMPATIBLE — NOT TESTED | KCDDLSS 2.0.5 upstream supports RTX 20+; this project has not run on those GPUs |
 | NVIDIA RTX 30 other models | DLSS / DLAA | EXPECTED COMPATIBLE — NOT TESTED | RTX 3070 evidence is not generalized to other models |
 | GeForce GTX 10/16, Intel Arc, older GPUs | — | UNSUPPORTED | No backend implemented |
-| AMD Radeon RX 9070 16 GB | FSR 4.1.2, AMDNR + Mochi neural rendering (Before/After/Foveated) | **HARDWARE VERIFIED** in the earlier private reference integration (main menu only); **SOFTWARE TESTED** in this installer; physical re-test of this installer **pending** | Earlier reference logs are local evidence, not in the repository; this installer passed real-archive install/verify/uninstall (3,260 files) and AMD GPU-override E2E/CLI checks |
+| AMD Radeon RX 9070 16 GB | FSR 4.1.2, AMDNR + Mochi neural rendering (Before/After/Foveated) | **HARDWARE VERIFIED** with this installer (owner hardware test of alpha.3, 2027-01-01) and in the earlier private reference integration (main menu only); **SOFTWARE TESTED** | Owner report: alpha.3 installer works on physical RX 9070; detailed profile/driver logs pending archive. Earlier reference logs are local evidence; installer passed real-archive install/verify/uninstall (3,260 files) and AMD GPU-override E2E/CLI checks |
 | AMD Radeon RX 6000/7000, other RX 9000 | FSR 4 / Neural Rendering | EXPERIMENTAL — NOT TESTED | RDNA 2+ candidate per upstream; no physical test by this project |
 | NVIDIA DLSS 5 Neural Rendering | — | UNSUPPORTED | Not offered/downloaded/distributed by this project on any GPU |
 
@@ -60,11 +61,10 @@ Frame Generation is OFF in every profile and rejected by validators/tests. Suppo
 
 ## 5. Next actions
 
-1. Physical AMD Radeon RX 9070 regression test: follow `docs/HARDWARE-TESTING.md` / `docs/AMD-SETUP.md` with the AMD
-   hardware test pack; record results honestly in `docs/19-amd-hardware-testing.md` and here.
+1. Archive the RX 9070 evidence details when available (driver, display, profiles, sanitized diagnostics) in
+   `docs/19-amd-hardware-testing.md` and here.
 2. Community compatibility reports for RTX 20/40/50 and RDNA 2/3 via the Compatibility Report issue template.
-3. Owner decision on public binary Release publication (currently draft only) and optional code signing.
-4. Optional: gameplay benchmarks with reproducible methodology; physical DPI/4K display matrix.
+3. Optional: code signing, gameplay benchmarks with reproducible methodology; physical DPI/4K display matrix.
 5. Keep open licence questions honest (see `docs/LICENSE-AUDIT.md`, re-checked 2027-01-01: AMDNR source availability,
    NVIDIA RTX SDKs License compliance for direct official download, user-side weight extraction, trademarks). All
    third-party components stay download-only/user-provided (`redistributable: false`, enforced by a unit test); do not

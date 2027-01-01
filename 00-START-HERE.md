@@ -1,16 +1,16 @@
 # KCD Neural Edition — START HERE
 
-**Version 0.1.0-alpha.3** · Windows x64 · .NET 10 LTS · WPF + CLI · MIT
-Status: **public-ready alpha — source tree and release artifacts verified from a clean local clone; GitHub remote,
-Actions and Draft Release pending authentication (not yet pushed).**
+**Version 0.1.0-alpha.4** · Windows x64 · .NET 10 LTS · WPF + CLI · MIT
+Status: **public alpha — repository and Release `v0.1.0-alpha.4` are published on GitHub (Latest, alpha status); GitHub
+Actions build/tests/release-preparation are green.**
 
 KCD Neural Edition is a free, open-source installer and manager that adds modern upscaling (and, on AMD, neural
 rendering) to **Kingdom Come: Deliverance** (2018, Steam 1.9.8, DX11):
 
 - **NVIDIA GeForce RTX 20+** → native NVIDIA DLSS Super Resolution / DLAA via **KCDDLSS 2.0.5** (hardware verified on
   RTX 3070).
-- **AMD Radeon RDNA 2+** → **AMDNR 0.3.5.8.32 + Mochi 0.1.1 + FSR 4.1.2** (software tested with real archives;
-  physical RX 9070 regression test with this installer still pending).
+- **AMD Radeon RDNA 2+** → **AMDNR 0.3.5.8.32 + Mochi 0.1.1 + FSR 4.1.2** (hardware-verified on Radeon RX 9070 with
+  the alpha.3 installer, owner test 2027-01-01; software tested with real archives).
 - **Frame Generation is always OFF.** No third-party binaries, model weights or game files are bundled.
 
 ## For players
@@ -61,11 +61,11 @@ names, SBOM, docs checks). Do not hardcode versions in code/scripts.
 
 ## Bottom line
 
-- Application logic is unchanged from alpha.2; alpha.3 is the public-repository release with reworked documentation,
-  CI hardening, original branding and fresh screenshots. The only behaviour change is the NVIDIA runtime source: the
-  proprietary `nvngx_dlss.dll` is downloaded directly from NVIDIA's official release instead of from the KCDDLSS archive.
+- Application logic is unchanged from alpha.3; alpha.4 records the owner's hardware confirmation of AMD RX 9070 and
+  publishes the alpha as the latest visible GitHub Release (not a stable release).
 - 171 non-GUI tests cover the engine; 9 FlaUI GUI tests cover the real application process when the required fixture
   archives/game binaries are available.
-- Physical AMD RX 9070 re-testing of this installer remains pending and is tracked honestly in `PROJECT_STATE.md`.
-- Public binary Release publication requires the owner's explicit decision; the release workflow never publishes
-  automatically.
+- Radeon RX 9070 is HARDWARE VERIFIED with this installer (owner report 2027-01-01; detailed logs pending archive);
+  other Radeon models remain EXPERIMENTAL. DLSS 5 Neural Rendering remains unsupported.
+- Public binary Release publication is always a manual, confirmation-gated workflow action; the release workflow never
+  publishes automatically.

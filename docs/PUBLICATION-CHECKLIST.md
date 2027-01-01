@@ -1,16 +1,15 @@
-# Publication Checklist (before any public binary Release)
+# Publication Checklist (maintainer reference)
 
-The public source tree is prepared in the local `main` branch for
-<https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition>; GitHub publication, Actions verification and the Draft
-Release are pending authentication. Publishing a public **binary GitHub Release** additionally requires the owner's
-explicit decision; until then a prepared release stays in Draft.
+The public source repository is <https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition>. Releases `v0.1.0-alpha.3`
+(pre-release) and `v0.1.0-alpha.4` (Latest, alpha status) are published. Publishing a new binary GitHub Release always
+requires the owner's explicit decision; the manual workflow is `publish-release-manual.yml`.
 
 ## Preconditions
 
 - [ ] Independent audit / maintainer review completed; findings addressed or explicitly accepted by the owner.
 - [ ] Owner explicit decision to publish the binary Release (the source repository is already public).
-- [ ] Version tag matches `KcdNeuralVersion` in `Directory.Build.props` (`v0.1.0-alpha.3`); alpha/beta/rc are
-      published as pre-releases.
+- [ ] Version tag matches `KcdNeuralVersion` in `Directory.Build.props` (`v0.1.0-alpha.4`); alpha releases are clearly
+      marked as alpha even when published as Latest for visibility.
 - [ ] Open legal questions in [LICENSE-AUDIT.md](LICENSE-AUDIT.md) reviewed (AMDNR GPL source availability — upstream
       source publication still pending; NVIDIA RTX SDKs License compliance for downloading NVIDIA's official release
       at the user's request — no redistribution by us; Mochi weight extraction; trademarks).
@@ -32,9 +31,9 @@ explicit decision; until then a prepared release stays in Draft.
 
 ## Public Release assets (draft first)
 
-- `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe` — self-contained single-file EXE (no .NET install needed).
-- `KCD-Neural-Edition-v0.1.0-alpha.3-portable.zip` — EXE + `portable.flag` + README/CHANGELOG/licenses.
-- `KCD-Neural-Edition-v0.1.0-alpha.3-sbom.json` — SBOM.
+- `KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe` — self-contained single-file EXE (no .NET install needed).
+- `KCD-Neural-Edition-v0.1.0-alpha.4-portable.zip` — EXE + `portable.flag` + README/CHANGELOG/licenses.
+- `KCD-Neural-Edition-v0.1.0-alpha.4-sbom.json` — SBOM.
 - `SHA256SUMS.txt` — SHA-256 of the assets.
 - `RELEASE-NOTES.md` — English release notes.
 
@@ -49,13 +48,14 @@ machine names, secrets. `verify-release.ps1` blocks these; never bypass it.
 
 ## Honest statements required in Release notes/README
 
-- Alpha pre-release; not affiliated with Warhorse/Deep Silver/NVIDIA/AMD/Intel/component authors.
-- AMD backend: software tested with real archives; physical RX 9070 re-test with this installer pending.
+- Alpha status; not affiliated with Warhorse/Deep Silver/NVIDIA/AMD/Intel/component authors.
+- AMD backend: hardware-verified on RX 9070 (owner test 2027-01-01) and software tested with real archives; other
+  Radeon models experimental.
 - NVIDIA DLSS 5 Neural Rendering UNSUPPORTED and not offered; no NVIDIA runtime distributed.
 - Frame Generation always OFF. Update check is opt-in/report-only. EXE unsigned (SmartScreen possible).
 
 ## After publication
 
-- [ ] Verify GitHub Actions runs green (build, tests, manual release-preparation).
-- [ ] Verify uploaded asset SHA-256 matches `SHA256SUMS.txt`; Release is marked pre-release.
-- [ ] Record physical AMD RX 9070 results when available and update statuses/docs.
+- [x] Verify GitHub Actions runs green (build, tests, manual release-preparation).
+- [x] Verify uploaded asset SHA-256 matches `SHA256SUMS.txt`; Release visibility/latest state as intended.
+- [x] Record owner RX 9070 result (2027-01-01: alpha.3 installer works) and update statuses/docs; detailed logs pending.

@@ -4,9 +4,9 @@ How to install and verify AMDNR + FSR 4.1.2 and optional Mochi 0.1.1 neural rend
 
 ## Requirements
 
-- AMD Radeon RX 6000 / 7000 / 9000 (RDNA 2+). The earlier private reference integration verified RX 9070 16 GB in the
-  main menu only. The alpha.2/alpha.3 installer backend is **software tested** with real archives; physical RX 9070
-  regression testing with this installer is still pending. RX 6000/7000 are experimental.
+- AMD Radeon RX 6000 / 7000 / 9000 (RDNA 2+). The alpha.3 installer is **HARDWARE VERIFIED** on Radeon RX 9070
+  (owner hardware test, 2027-01-01) and in the earlier private reference integration (main menu only); it is also
+  software tested with the real official archives. RX 6000/7000 and other models remain experimental.
 - Kingdom Come: Deliverance 1.9.8 (Steam supported; GOG/Epic experimental).
 - For neural rendering profiles (`amd-quality`, `amd-foveated`, `amd-after-upscaling`): your own Mochi 0.1.1 weights
   (four `.bin` files). For `amd-fsr-only` no weights are needed.

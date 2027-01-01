@@ -7,7 +7,7 @@ Everything needed to build and test KCD Neural Edition on a clean Windows PC. Fo
 | Tool | Version | Needed for | Notes |
 |---|---|---|---|
 | Windows | 10 x64 1903+ / Windows 11 x64 | everything | WPF, DXGI and the app itself are Windows-only |
-| .NET SDK | **10.0 LTS** (10.0.405 used for alpha.3) | build, test, publish | <https://dotnet.microsoft.com/download/dotnet/10.0> — Visual Studio is not needed |
+| .NET SDK | **10.0 LTS** (10.0.405 used for alpha.4) | build, test, publish | <https://dotnet.microsoft.com/download/dotnet/10.0> — Visual Studio is not needed |
 | Git | recent | clone, commits, pull requests | optional for building/testing an already-copied folder |
 | PowerShell | 5.1 (built-in) or 7 | `tools/*.ps1` | scripts are Windows PowerShell 5.1 compatible and ASCII-only |
 | Internet | — | first `dotnet restore` (NuGet packages), component downloads for real installs | automated tests themselves need no internet |

@@ -9,8 +9,8 @@ KCD Neural Edition is a free, MIT-licensed Windows installer/manager (WPF GUI + 
 Deliverance (2018, Steam 1.9.8, DX11)**:
 
 - **NVIDIA GeForce RTX 20+**: native DLSS Super Resolution / DLAA via KCDDLSS 2.0.5 (hardware verified on RTX 3070).
-- **AMD Radeon RDNA 2+**: AMDNR 0.3.5.8.32 + Mochi 0.1.1 + FSR 4.1.2 (software tested with real archives; physical
-  RX 9070 regression testing with this installer still pending).
+- **AMD Radeon RDNA 2+**: AMDNR 0.3.5.8.32 + Mochi 0.1.1 + FSR 4.1.2 (hardware verified on Radeon RX 9070 with the
+  alpha.3 installer by owner test 2027-01-01, detailed logs pending archive; software tested with real archives).
 - Frame Generation is **always OFF**. No third-party binaries or model weights are bundled.
 
 ## Repository layout
@@ -85,7 +85,7 @@ tools\check-environment.ps1
 - `release-preparation.yml`: **manual only** (`workflow_dispatch`), read-only permissions; builds, tests, publishes and verifies
   artifacts, uploads public candidates and internal test packs as workflow artifacts. It never creates a Release.
 - `publish-release-manual.yml`: **manual only** with explicit `PUBLISH` confirmation; publishes only EXE, portable ZIP, SBOM,
-  SHA256SUMS.txt and RELEASE-NOTES.md (pre-release flag for alpha/beta/rc). Test packs are not attached publicly.
+  SHA256SUMS.txt and RELEASE-NOTES.md (pre-release flag for alpha/beta/rc unless the owner explicitly publishes an alpha as Latest for visibility). Test packs are not attached publicly.
 - Do not add tag/push triggers that publish a Release automatically. Do not publish a public binary Release without the
   owner's explicit decision.
 
@@ -105,6 +105,7 @@ binaries or archives. `.gitignore`, `verify-portability.ps1`, `verify-release.ps
 
 ## Current snapshot
 
-- Version `0.1.0-alpha.3`; 171 non-GUI + 9 GUI tests pass locally; alpha.3 artifacts rebuilt and verified locally.
+- Version `0.1.0-alpha.4`; 171 non-GUI + 9 GUI tests pass locally; alpha.4 artifacts built and verified locally; public
+  repository published, GitHub Actions green, Release `v0.1.0-alpha.4` published as Latest (alpha status).
 - Hardware status is recorded honestly in `PROJECT_STATE.md` and `docs/HARDWARE-TESTING.md`. Update these documents
   when new hardware evidence is collected; never promote a status without evidence.

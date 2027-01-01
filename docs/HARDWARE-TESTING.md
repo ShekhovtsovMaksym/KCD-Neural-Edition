@@ -23,7 +23,7 @@ your own RTX or Radeon PC without publishing private data.
 |---|---|---|
 | NVIDIA GeForce RTX 3070 8 GB, driver 621.47, 1920×1080 | KCDDLSS 2.0.5 via the alpha.1 and alpha.2 installers; all DLSS modes, DLAA, Transformer and CNN presets | **HARDWARE VERIFIED** — RuntimeVerified 8/8, 1000 frames, 0 errors (main menu). See [18-nvidia-hardware-testing.md](18-nvidia-hardware-testing.md) |
 | AMD Radeon RX 9070 16 GB (earlier private reference integration) | Original AMDNR + Mochi 0.1.1 + FSR 4.1.2 configuration, main menu, 4K display | **HARDWARE VERIFIED** in that reference integration only (main menu): FSR 4.1.2, NR Before/After/Foveated |
-| AMD Radeon RX 9070 (this installer, alpha.2/alpha.3) | Software test with real official archives + AMD GPU override: 3,260 files install/verify/uninstall | **SOFTWARE TESTED** — physical re-test with this installer **pending** |
+| AMD Radeon RX 9070 (this installer, alpha.3) | Owner hardware test on physical RX 9070 (alpha.3 installer works) + software test with real official archives + AMD GPU override (3,260 files install/verify/uninstall) | **HARDWARE VERIFIED** (owner report 2027-01-01; detailed logs pending archive) + **SOFTWARE TESTED** |
 | Other RTX 20/30/40/50 models, Radeon RX 6000/7000 | — | NOT TESTED / EXPERIMENTAL |
 
 Detailed public summaries: [18-nvidia-hardware-testing.md](18-nvidia-hardware-testing.md),
@@ -36,7 +36,7 @@ Detailed public summaries: [18-nvidia-hardware-testing.md](18-nvidia-hardware-te
 - Kingdom Come: Deliverance 1.9.8 (Steam supported; GOG/Epic experimental). **Prefer a clean copy of the game folder or
   a full verified backup** before testing, because test installs add files under `Bin\Win64`. The app creates backups,
   but a baseline copy is safer.
-- The alpha.3 application EXE (published release or locally built `artifacts\KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe`).
+- The alpha.4 application EXE (published release or locally built `artifacts\KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe`).
 - For AMD neural rendering: four user-provided Mochi `.bin` files (`--import-weights` checks SHA-256).
 - Internet for the first component download, or pre-seed the cache/use `--offline` with local archive import.
 
@@ -89,9 +89,9 @@ Same principles, with the AMD backend:
 5. Record measurements honestly: scene (main menu vs gameplay), resolution, profile, and relative observations. Do not
    claim FPS gains without a reproducible methodology.
 
-AMD regression status is tracked in [19-amd-hardware-testing.md](19-amd-hardware-testing.md). When the physical RX 9070
-test passes, update that file, `PROJECT_STATE.md`, the compatibility matrices in the READMEs and
-`docs/17-known-issues.md` in the same pull request.
+AMD verification status is tracked in [19-amd-hardware-testing.md](19-amd-hardware-testing.md). The RX 9070 installer
+run is owner-confirmed (2027-01-01, alpha.3 installer works). When more hardware evidence is recorded, update that file,
+`PROJECT_STATE.md`, the compatibility matrices in the READMEs and `docs/17-known-issues.md` in the same pull request.
 
 ## Hardware test packs
 

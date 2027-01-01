@@ -111,7 +111,7 @@ or reference installations; `verify-release.ps1` enforces this.
 
 ## Versioning
 
-The single source of truth is `KcdNeuralVersion` in `Directory.Build.props` (currently `0.1.0-alpha.3`). It drives
+The single source of truth is `KcdNeuralVersion` in `Directory.Build.props` (currently `0.1.0-alpha.4`). It drives
 `AppInfo.Version`, assembly/EXE metadata, artifact names, SBOM, scripts and tests. To prepare a release:
 
 1. Change `KcdNeuralVersion` only.
@@ -121,7 +121,7 @@ The single source of truth is `KcdNeuralVersion` in `Directory.Build.props` (cur
 4. Commit, tag `v<version>`, push the branch and tag.
 5. Start the **release-preparation** workflow manually (read-only) to verify on CI; it uploads artifacts only.
 6. A maintainer decides whether to publish. Only then start **publish-release** manually with the existing tag and the
-   `PUBLISH` confirmation. Alpha/beta/rc versions are published as pre-releases; only EXE, portable ZIP, SBOM,
+   `PUBLISH` confirmation. Alpha/beta/rc versions are normally pre-releases (owner may publish an alpha as Latest for visibility); only EXE, portable ZIP, SBOM,
    `SHA256SUMS.txt` and `RELEASE-NOTES.md` are attached. No workflow publishes automatically on push or tag.
 
 ## Clean-clone verification

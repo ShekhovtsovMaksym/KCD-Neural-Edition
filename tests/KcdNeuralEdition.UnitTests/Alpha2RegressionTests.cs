@@ -273,7 +273,7 @@ public class Alpha2RegressionTests
                 GeneratedUtc = DateTimeOffset.UtcNow,
                 Entries =
                 [
-                    new UpdateEntry { Id = "app", Kind = "app", Name = "KCD Neural Edition", AvailableVersion = "0.1.0-alpha.4", ReleaseDate = DateTimeOffset.UtcNow, Changelog = "Fixes", Source = "test-feed", Channel = UpdateChannel.Preview, Compatibility = "all" },
+                    new UpdateEntry { Id = "app", Kind = "app", Name = "KCD Neural Edition", AvailableVersion = "0.1.0-alpha.5", ReleaseDate = DateTimeOffset.UtcNow, Changelog = "Fixes", Source = "test-feed", Channel = UpdateChannel.Preview, Compatibility = "all" },
                     new UpdateEntry { Id = "kcddlss-nvidia", Kind = "component", Name = "KCDDLSS", AvailableVersion = "2.0.6", Source = "test-feed", Channel = UpdateChannel.Experimental, Compatibility = "nvidia-rtx20plus" },
                     new UpdateEntry { Id = "amdnr-main", Kind = "component", Name = "AMDNR", AvailableVersion = "0.3.5.8.33", Source = "test-feed", Channel = UpdateChannel.Unverified, Compatibility = "amd-rdna2plus" },
                     new UpdateEntry { Id = "not-installed", Kind = "component", Name = "Other", AvailableVersion = "9.9.9", Compatibility = "all" },
@@ -297,11 +297,11 @@ public class Alpha2RegressionTests
             Assert.Equal("NotInstalled", result.Items.Single(i => i.Id == "not-installed").Status);
             Assert.Equal(2, result.Available.Count);
 
-            service.Skip("app", "0.1.0-alpha.4");
+            service.Skip("app", "0.1.0-alpha.5");
             var afterSkip = await service.CheckAsync(null, manifest, hardware, feedPath);
             Assert.Equal("Skipped", afterSkip.Items.Single(i => i.Id == "app").Status);
 
-            service.Unskip("app", "0.1.0-alpha.4");
+            service.Unskip("app", "0.1.0-alpha.5");
             var afterUnskip = await service.CheckAsync(null, manifest, hardware, feedPath);
             Assert.Equal("UpdateAvailable", afterUnskip.Items.Single(i => i.Id == "app").Status);
         }

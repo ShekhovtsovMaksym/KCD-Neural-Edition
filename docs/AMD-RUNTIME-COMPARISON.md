@@ -47,9 +47,9 @@ repository README/CHANGELOG/Licenses; `danielblnc/DLSS-NR-on-AMD` README/LICENSE
 
 ## Verdict
 
-| Candidate | Status in KCD Neural Edition alpha.3 |
+| Candidate | Status in KCD Neural Edition alpha.4 |
 |---|---|
-| Mochi 0.1.1 | **Selected / verified default** (hardware-verified in earlier reference integration; software tested in this installer; physical re-test pending) |
+| Mochi 0.1.1 | **Selected / verified default** (hardware-verified on RX 9070 with this installer by owner test 2027-01-01 and in the earlier reference integration; software tested; detailed logs pending archive) |
 | lmxxf 0.4.6.2 | **Researched, not offered** (asset missing in pinned release; no KCD verification) |
 | NeuralHub 0.8.0/0.9.0 | **Rejected** (restrictive licence, separate DX12 host, no KCD bridge) |
 | Mochi 85%/70% NR resolution | **Not offered** (Mochi ignores it; no functional difference) |

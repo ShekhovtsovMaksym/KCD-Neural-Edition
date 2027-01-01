@@ -2,6 +2,23 @@
 
 All notable changes to KCD Neural Edition. Format loosely follows Keep a Changelog.
 
+## [0.1.0-alpha.4] — 2027-01-01
+
+Alpha release recording the hardware confirmation of the AMD backend on Radeon RX 9070. Application logic is unchanged
+from alpha.3; version bump only. Published as the latest visible GitHub Release (alpha status, not a stable release).
+
+### Changed
+
+- **AMD Radeon RX 9070 — HARDWARE VERIFIED with this installer:** the owner confirmed on 2027-01-01 that the alpha.3
+  installer works on physical RX 9070 hardware (owner report; detailed profile/driver logs pending archive). Other
+  Radeon models remain EXPERIMENTAL.
+- Documentation updated for the live public repository, published GitHub Releases, verified GitHub Actions and the
+  RX 9070 result.
+- CI fixes carried from the publication pass: `global.json` pins .NET 10 SDK selection; `tools/publish.ps1` quotes
+  MSBuild property arguments for PowerShell 7; manual workflows renamed to `release-preparation.yml` and
+  `publish-release-manual.yml`.
+- Version metadata `0.1.0-alpha.4`; 171 non-GUI tests (Unit 131, Integration 33, EndToEnd 7) and 9 GUI tests pass.
+
 ## [0.1.0-alpha.3] — 2027-01-01
 
 Public repository and release-preparation pass over alpha.2. The application code is unchanged from alpha.2; the

@@ -4,7 +4,7 @@
 
 KCD Neural Edition is a local Windows installer/manager. It does not run a background service, does not open network
 ports, does not collect telemetry, and does not execute downloaded code. This document describes the safeguards in
-0.1.0-alpha.3 and how to report a problem privately.
+0.1.0-alpha.4 and how to report a problem privately.
 
 ## Reporting a vulnerability
 

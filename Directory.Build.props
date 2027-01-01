@@ -2,7 +2,7 @@
   <!-- Single source of truth for the application version. AppInfo.Version is generated from this value at build time;
        tools/publish.ps1 and tools/verify-release.ps1 read it from here as well. -->
   <PropertyGroup>
-    <KcdNeuralVersion>0.1.0-alpha.3</KcdNeuralVersion>
+    <KcdNeuralVersion>0.1.0-alpha.4</KcdNeuralVersion>
     <Version>$(KcdNeuralVersion)</Version>
     <InformationalVersion>$(KcdNeuralVersion)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

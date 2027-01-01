@@ -4,7 +4,7 @@ One command runs everything: `powershell -ExecutionPolicy Bypass -File tools\tes
 and runs three xUnit projects, writes TRX files and `artifacts/test-results/summary.json`, prints a pass/fail summary and
 exits non-zero on any failure. Tests never need an installed game, a GPU, the internet or any reference folder.
 
-## Result of the last run (alpha.3, local)
+## Result of the last run (alpha.4, local)
 
 | Suite | Tests | Passed | Failed |
 |---|---|---|---|

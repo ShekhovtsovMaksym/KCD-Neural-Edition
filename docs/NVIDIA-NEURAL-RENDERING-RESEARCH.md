@@ -95,7 +95,7 @@ Desired pipeline: `CryEngine (DX11) → internal render resolution → Neural Re
   upstream, 2026-12-30) remains DLSS Super Resolution / DLAA only (fixes only; no NR support). The public NVIDIA/DLSS
   GitHub release v310.9.16 ships only the DLSS Super Resolution SDK demo (`ngx_dlss_demo_windows.zip` contains
   `nvngx_dlss.dll`), not `nvngx_dlssnr.dll` or its proprietary weights.
-- **Decision for alpha.3:** DLSS 5 Neural Rendering is **not integrated** for any GPU (RTX 50, RTX 40, RTX 30 or RTX 20).
+- **Decision for alpha.3/alpha.4:** DLSS 5 Neural Rendering is **not integrated** for any GPU (RTX 50, RTX 40, RTX 30 or RTX 20).
   Adding it would require leaked/modified proprietary NVIDIA files from unofficial sources, breach NVIDIA RTX SDK
   licence restrictions, and could not be tested or labelled honestly on this project's hardware. `nvidia-dlssnr` stays
   `ManualAcquisitionRequired` with no URL and `nvidia-nr-experimental` stays non-installable. Revisit only if NVIDIA

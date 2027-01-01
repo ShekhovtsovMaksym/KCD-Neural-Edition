@@ -34,9 +34,10 @@ Managed KCDDLSS keys and defaults: `Mode`, `Preset`, `Sharpness`, `FrameGenerati
 | AMD-04 | `amd-after-upscaling` | FSR 4.1.2 | Mochi After Upscaling (`post`), NR 100% | yes | 100 / 9 | HARDWARE VERIFIED in earlier reference integration (main menu); SOFTWARE TESTED | Expensive (network at output resolution) |
 | AMD-05 | `amd-custom` | FSR 4.1.2 | user-editable | yes | 85 / 6 | EXPERIMENTAL | Overrides via `--set DlssNr.AmdPlacement=post` etc.; all 50 managed keys allowed; `FrameGen.Enabled=false`, `DlssNr.AmdFinalImage=false` enforced |
 
-AMD profiles are covered by real-archive software install/verify/uninstall tests; physical RX 9070 re-testing of this
-installer is pending. Earlier reference profiles for NR 85% and 70% are not offered because Mochi 0.1.1 did not reduce
-network size (1920×1088, ~7.16 ms vs ~7.2 ms). They can be requested via `amd-custom` with the limitation shown.
+AMD profiles are covered by real-archive software install/verify/uninstall tests, and the alpha.3 installer is
+hardware-verified on Radeon RX 9070 (owner hardware test, 2027-01-01; detailed logs pending archive). Other Radeon
+models remain experimental. Earlier reference profiles for NR 85% and 70% are not offered because Mochi 0.1.1 did not
+reduce network size (1920×1088, ~7.16 ms vs ~7.2 ms). They can be requested via `amd-custom` with the limitation shown.
 
 ## Resolution display
 

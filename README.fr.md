@@ -7,7 +7,7 @@
 [![Plateforme : Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#configuration-requise)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](#compilation-depuis-les-sources)
 [![Licence : MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Statut : alpha](https://img.shields.io/badge/status-0.1.0--alpha.3-orange.svg)](CHANGELOG.md)
+[![Statut : alpha](https://img.shields.io/badge/status-0.1.0--alpha.4-orange.svg)](CHANGELOG.md)
 [![Dernière version](https://img.shields.io/github/v/release/ShekhovtsovMaksym/KCD-Neural-Edition?include_prereleases&label=release)](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/releases)
 [![Build](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/build.yml)
 [![Tests](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ShekhovtsovMaksym/KCD-Neural-Edition/actions/workflows/tests.yml)
@@ -17,10 +17,11 @@ Deliverance (2018)**. Il aide à installer et gérer les modifications d'upscali
 application : NVIDIA DLSS Super Resolution et DLAA natifs pour GeForce RTX, et AMDNR avec FSR 4 (plus un neural
 rendering optionnel) pour Radeon.
 
-> **Statut alpha (`0.1.0-alpha.3`).** Ceci est une pré-version destinée aux tests et aux retours de la communauté, pas
+> **Statut alpha (`0.1.0-alpha.4`).** Ceci est une version alpha destinée aux tests et aux retours de la communauté, pas
 > une version stable. DLSS/DLAA NVIDIA est vérifié sur matériel réel avec une GeForce RTX 3070. La partie AMD de
-> l'installateur est couverte par des tests logiciels avec les vrais archives officielles ; la revalidation physique sur
-> Radeon RX 9070 reste à faire. Lisez la [matrice de compatibilité](#matrice-de-compatibilite) avant d'installer.
+> l'installateur est vérifiée sur matériel réel avec une Radeon RX 9070 (test propriétaire de l'installateur alpha.3,
+> 2027-01-01) et couverte par des tests logiciels avec les vrais archives officielles. Lisez la
+> [matrice de compatibilité](#matrice-de-compatibilite) avant d'installer.
 
 [Télécharger](../../releases) · [Installation](#installation) · [Compatibilité](#matrice-de-compatibilite) · [Dépannage](#depannage) · [Compiler depuis les sources](#compilation-depuis-les-sources)
 
@@ -93,7 +94,7 @@ Les captures utilisent un dossier de jeu et un dossier de données de démonstra
 
 ## Démarrage rapide
 
-1. Téléchargez `KCD-Neural-Edition-v0.1.0-alpha.3-win-x64.exe` depuis la page [Releases](../../releases).
+1. Téléchargez `KCD-Neural-Edition-v0.1.0-alpha.4-win-x64.exe` depuis la page [Releases](../../releases).
 2. Lancez-le. L'EXE est autonome : **.NET n'a pas besoin d'être installé**. Windows SmartScreen peut avertir car la
    version alpha n'est pas signée — vérifiez le SHA-256 avec `SHA256SUMS.txt` avant de l'exécuter.
 3. Le tableau de bord affiche le jeu détecté, le GPU, l'écran et le profil recommandé.
@@ -132,7 +133,7 @@ Libellés de statut :
 | NVIDIA GeForce RTX 40 | EXPECTED COMPATIBLE — NOT TESTED | EXPECTED COMPATIBLE — NOT TESTED | UNSUPPORTED | UNSUPPORTED |
 | NVIDIA GeForce RTX 50 | EXPECTED COMPATIBLE — NOT TESTED | EXPECTED COMPATIBLE — NOT TESTED | UNSUPPORTED | UNSUPPORTED (DLSS 5 NR non proposé) |
 | GeForce GTX 10 / 16 | UNSUPPORTED | UNSUPPORTED | UNSUPPORTED | UNSUPPORTED |
-| AMD Radeon RX 9070 (16 Go, RDNA 4) | UNSUPPORTED | UNSUPPORTED | **HARDWARE VERIFIED** dans l'intégration de référence antérieure (menu principal seulement) ; **SOFTWARE TESTED** dans cet installateur | **HARDWARE VERIFIED** dans l'intégration de référence antérieure (menu principal seulement, poids personnels requis) ; **SOFTWARE TESTED** dans cet installateur |
+| AMD Radeon RX 9070 (16 Go, RDNA 4) | UNSUPPORTED | UNSUPPORTED | **HARDWARE VERIFIED** avec cet installateur (test matériel propriétaire 2027-01-01) et dans l'intégration de référence antérieure (menu principal seulement) | **HARDWARE VERIFIED** avec cet installateur (test matériel propriétaire 2027-01-01, poids personnels requis) et dans l'intégration de référence antérieure (menu principal seulement) |
 | AMD Radeon RX 9000 (autres modèles) | UNSUPPORTED | UNSUPPORTED | EXPERIMENTAL | EXPERIMENTAL (poids personnels requis) |
 | AMD Radeon RX 7000 | UNSUPPORTED | UNSUPPORTED | EXPERIMENTAL | EXPERIMENTAL (poids personnels requis) |
 | AMD Radeon RX 6000 | UNSUPPORTED | UNSUPPORTED | EXPERIMENTAL | EXPERIMENTAL (poids personnels requis) |
@@ -142,11 +143,11 @@ Limites importantes de ces preuves :
 
 - Le résultat RTX 3070 ne vaut que pour cette carte et ne prouve pas la prise en charge de tous les modèles RTX. Les
   essais matériels ont utilisé un écran 1920×1080 dans le menu principal (aucun benchmark FPS en jeu n'est revendiqué).
-- Pour Radeon RX 9070, la modification graphique d'origine et le neural rendering ont été vérifiés auparavant dans une
-  intégration de référence distincte (menu principal seulement, écran 4K). Le backend de l'installateur alpha.2/alpha.3
-  a été testé avec les vraies archives officielles sur le PC de test RTX 3070 (3 260 fichiers installés, vérifiés et
-  supprimés) et avec une substitution de GPU ; il **n'a pas encore été retesté sur une RX 9070 physique**. Considérez
-  le support AMD de l'installateur comme en attente de régression matérielle.
+- Pour Radeon RX 9070, le propriétaire a confirmé le 2027-01-01 que l'installateur alpha.3 fonctionne sur une RX 9070
+  physique (statut HARDWARE VERIFIED). La modification graphique d'origine et le neural rendering ont aussi été vérifiés
+  dans une intégration de référence distincte (menu principal seulement, écran 4K), et le backend de l'installateur a
+  passé les tests logiciels avec les vraies archives officielles (3 260 fichiers installés, vérifiés et supprimés). Les
+  journaux détaillés du profil/pilote de l'essai RX 9070 ne sont pas encore archivés dans le dépôt.
 - La prise en charge AMD RX 6000/7000 est expérimentale et n'a pas été testée par ce projet.
 - NVIDIA DLSS 5 Neural Rendering n'est fourni par ce projet sur aucun GPU. Sur RTX 30 il n'est pas pris en charge ; le
   profil `nvidia-nr-experimental` est marqué non pris en charge/non installable.
@@ -158,8 +159,8 @@ Limites importantes de ces preuves :
 | DLSS Super Resolution | NVIDIA RTX 20+ | HARDWARE VERIFIED sur RTX 3070 ; EXPECTED COMPATIBLE sur les autres RTX 20/30/40/50 |
 | DLAA | NVIDIA RTX 20+ | HARDWARE VERIFIED sur RTX 3070 ; EXPECTED COMPATIBLE sur les autres RTX 20/30/40/50 |
 | FSR 3 | Non proposé par cet installateur | UNSUPPORTED |
-| FSR 4 (4.1.2 via le pont DX11→DX12) | Profils AMD RDNA 2+ | HARDWARE VERIFIED sur RX 9070 dans l'intégration de référence antérieure ; SOFTWARE TESTED dans cet installateur ; EXPERIMENTAL sur RX 6000/7000 |
-| Neural Rendering (Mochi 0.1.1) | Profils AMD RDNA 2+ avec poids fournis par l'utilisateur | HARDWARE VERIFIED sur RX 9070 dans l'intégration de référence antérieure ; SOFTWARE TESTED dans cet installateur ; EXPERIMENTAL sur RX 6000/7000 |
+| FSR 4 (4.1.2 via le pont DX11→DX12) | Profils AMD RDNA 2+ | HARDWARE VERIFIED sur RX 9070 avec cet installateur (test propriétaire 2027-01-01) et dans l'intégration de référence antérieure ; EXPERIMENTAL sur RX 6000/7000 |
+| Neural Rendering (Mochi 0.1.1) | Profils AMD RDNA 2+ avec poids fournis par l'utilisateur | HARDWARE VERIFIED sur RX 9070 avec cet installateur (test propriétaire 2027-01-01) et dans l'intégration de référence antérieure ; EXPERIMENTAL sur RX 6000/7000 |
 | Before Upscaling | Placement du neural rendering (`amd-quality`, `amd-foveated`) | Même statut que Neural Rendering |
 | After Upscaling | Placement du neural rendering (`amd-after-upscaling`) | Même statut que Neural Rendering |
 | Foveated Neural Rendering | Profil `amd-foveated` | Même statut que Neural Rendering |
@@ -245,8 +246,8 @@ Détails techniques : [docs/08-nvidia-integration.md](docs/08-nvidia-integration
 - Fonctionnement : `KCDDLSS.asi` charge `AMDNR\OptiScaler.dll` ; AMDNR charge FSR 4.1.2 depuis son dossier ; le pont
   DX11→DX12 est fourni par AMDNR. Les profils utilisent FSR 4.1.2 (`Dx11Upscaler = ffx_12`). FSR 3 n'est pas proposé.
 - En jeu : `Insert` ouvre la superposition AMDNR ; `Home` active/désactive le neural rendering à chaud s'il est activé.
-- Le backend AMD est testé en intégration avec les vraies archives et une substitution de matériel. La revalidation
-  physique de cet installateur sur RX 9070 reste à faire — voir [docs/19-amd-hardware-testing.md](docs/19-amd-hardware-testing.md).
+- Le backend AMD est vérifié sur matériel réel (Radeon RX 9070, test propriétaire de l'installateur alpha.3, 2027-01-01)
+  et testé en intégration avec les vraies archives officielles — voir [docs/19-amd-hardware-testing.md](docs/19-amd-hardware-testing.md).
 
 Détails techniques : [docs/07-amd-integration.md](docs/07-amd-integration.md) et [docs/AMD-SETUP.md](docs/AMD-SETUP.md).
 
@@ -320,8 +321,8 @@ exécutables originaux du jeu ne sont jamais modifiés.
 ## Problèmes connus
 
 - NVIDIA DLSS 5 Neural Rendering est indisponible sur GeForce RTX 30 et n'est proposé par ce projet sur aucun GPU.
-- Le backend AMD de l'installateur n'a pas encore été retesté sur du matériel AMD physique en alpha.2/alpha.3 ; voir
-  [docs/HARDWARE-TESTING.md](docs/HARDWARE-TESTING.md).
+- Le backend AMD de l'installateur est vérifié sur Radeon RX 9070 (test propriétaire, 2027-01-01) ; les autres modèles
+  Radeon restent expérimentaux. Voir [docs/HARDWARE-TESTING.md](docs/HARDWARE-TESTING.md) pour de nouveaux retours.
 - KCDDLSS 2.0.5 ne prend pas en charge un facteur de rendu DLSS personnalisé arbitraire.
 - Les tailles de rendu pour les résolutions autres que 1920×1080 sont des estimations issues de la table de facteurs
   jusqu'à confirmation dans le journal.

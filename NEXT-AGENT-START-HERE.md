@@ -1,8 +1,7 @@
 # NEXT-AGENT-START-HERE — minimal hand-over
 
-You are continuing **KCD Neural Edition** at **0.1.0-alpha.3**. The cleaned public source history is prepared on the
-local branch `main` for the target repository `ShekhovtsovMaksym/KCD-Neural-Edition`; remote creation and first push
-are pending GitHub authentication (the `origin` URL is already configured, nothing has been pushed yet).
+You are continuing **KCD Neural Edition** at **0.1.0-alpha.4** in the public GitHub repository
+`ShekhovtsovMaksym/KCD-Neural-Edition` (default branch `main`, public; Release `v0.1.0-alpha.4` published as Latest).
 
 ## Read first (in this order)
 
@@ -31,11 +30,11 @@ powershell -ExecutionPolicy Bypass -File tools\start-here.ps1
 ## Current state in one paragraph
 
 171 non-GUI + 9 GUI tests pass when prerequisites exist. RTX 3070: all DLSS modes, DLAA and custom CNN presets were
-`RuntimeVerified 8/8` through the alpha.2 installer (application code unchanged in alpha.3). AMD: integration and
-real-archive software tests passed (3,260 files install/verify/uninstall); physical RX 9070 re-test of this installer is
-pending via the AMD hardware test pack. NVIDIA DLSS 5 Neural Rendering is UNSUPPORTED and not offered. Frame Generation
-is always OFF. Public binary Release publication is not automatic: `publish-release-manual.yml` is manual, confirmation-gated
-and keeps alpha as pre-release; a draft Release must stay draft until the owner approves publication.
+`RuntimeVerified 8/8` through the alpha.2 installer. AMD: integration and real-archive software tests passed (3,260
+files install/verify/uninstall), and the owner confirmed on 2027-01-01 that the alpha.3 installer works on a physical
+Radeon RX 9070 (HARDWARE VERIFIED; detailed logs pending archive). NVIDIA DLSS 5 Neural Rendering is UNSUPPORTED and
+not offered. Frame Generation is always OFF. Release publication is manual and confirmation-gated
+(`publish-release-manual.yml`); public Releases are published by the owner's decision.
 
 ## Rules for continuing
 

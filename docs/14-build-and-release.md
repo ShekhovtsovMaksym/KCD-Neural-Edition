@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Windows x64, .NET **10** SDK (LTS; alpha.3 built with 10.0.405), Git (any recent version).
+- Windows x64, .NET **10** SDK (LTS; alpha.4 built with 10.0.405), Git (any recent version).
 - No Visual Studio, no admin rights, no game installation required for build or non-GUI tests.
 
 ## Scripts
@@ -69,7 +69,7 @@ reference installations; `verify-release.ps1` enforces this.
 
 ## Version single source
 
-`Directory.Build.props` → `KcdNeuralVersion` (currently `0.1.0-alpha.3`) generates `AppInfo.Version/ReleaseTag`; EXE
+`Directory.Build.props` → `KcdNeuralVersion` (currently `0.1.0-alpha.4`) generates `AppInfo.Version/ReleaseTag`; EXE
 metadata, artifact names, SBOM, scripts and tests read it. Do not hardcode versions elsewhere.
 
 ## Code signing (future)

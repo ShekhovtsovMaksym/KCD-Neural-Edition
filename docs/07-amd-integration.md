@@ -1,8 +1,9 @@
 # 07. AMD Backend Integration
 
-Backend id: `amd`. Status: **SOFTWARE TESTED** with real official archives and AMD GPU override; physical Radeon
-RX 9070 regression testing with this installer is **pending**. The original modification and neural rendering were
-hardware-verified earlier in a separate private reference integration (main menu only).
+Backend id: `amd`. Status: **HARDWARE VERIFIED** on Radeon RX 9070 with this installer (owner hardware test of alpha.3,
+2027-01-01; detailed logs pending archive) and **SOFTWARE TESTED** with real official archives and AMD GPU override.
+The original modification and neural rendering were also hardware-verified earlier in a separate private reference
+integration (main menu only). Other Radeon models remain experimental.
 
 ## Components deployed by the AMD backend
 

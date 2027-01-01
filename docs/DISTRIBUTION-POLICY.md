@@ -1,7 +1,7 @@
 # Distribution Policy
 
 This policy governs what may be published in the public GitHub repository and its Releases and what must stay local.
-Version: alpha.3 (0.1.0-alpha.3). Source of truth for license facts: [LICENSE-AUDIT.md](LICENSE-AUDIT.md).
+Version: alpha.4 (0.1.0-alpha.4). Source of truth for license facts: [LICENSE-AUDIT.md](LICENSE-AUDIT.md).
 
 ## 1. What is published
 
@@ -68,9 +68,10 @@ tag and the literal `PUBLISH` confirmation.
 - Status labels used in README compatibility matrices, `PROJECT_STATE.md` and hardware docs: `HARDWARE VERIFIED`,
   `SOFTWARE TESTED`, `EXPERIMENTAL`, `EXPECTED COMPATIBLE`, `NOT TESTED`, `UNSUPPORTED`.
 - NVIDIA DLSS 5 NR is **UNSUPPORTED** by this project (research in `NVIDIA-NEURAL-RENDERING-RESEARCH.md`); additional
-  AMD runtimes are **researched, not offered** (`AMD-RUNTIME-COMPARISON.md`); physical RX 9070 re-test of this installer
-  is **pending** (not claimed verified with the alpha.2/alpha.3 installer).
-- `0.1.0-alpha.3` is a pre-release. Public binary Release publication requires the owner's explicit decision.
+  AMD runtimes are **researched, not offered** (`AMD-RUNTIME-COMPARISON.md`); the AMD RX 9070 installer run is
+  **HARDWARE VERIFIED** by the owner hardware test report of 2027-01-01 (detailed logs pending archive).
+- `0.1.0-alpha.4` is an alpha release published as the Latest GitHub Release for visibility. Public binary Release
+  publication always requires the owner's explicit decision.
 
 ## 7. Handling license uncertainty
 
