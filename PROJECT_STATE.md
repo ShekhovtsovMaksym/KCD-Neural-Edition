@@ -65,6 +65,11 @@ Frame Generation is OFF in every profile and rejected by validators/tests. Suppo
    `docs/19-amd-hardware-testing.md` and here.
 2. Community compatibility reports for RTX 20/40/50 and RDNA 2/3 via the Compatibility Report issue template.
 3. Optional: code signing, gameplay benchmarks with reproducible methodology; physical DPI/4K display matrix.
+4. Future research (NOT integrated, owner has RTX 40 and RTX 50 PCs available): OpenDLSS-NR — MIT Vulkan
+   reimplementation of the DLSS 5 NR network for RTX 40/50 only, user-supplied weights, no DX11/KCD hook yet. See
+   `docs/NVIDIA-NEURAL-RENDERING-RESEARCH.md` §6.2 for theoretical analysis and the minimal experiment plan. Do not
+   ship it or call it NVIDIA DLSS 5; weights are user-provided only; no code/manifest/profile changes until the
+   experiment and legal checks pass.
 5. Keep open licence questions honest (see `docs/LICENSE-AUDIT.md`, re-checked 2027-01-01: AMDNR source availability,
    NVIDIA RTX SDKs License compliance for direct official download, user-side weight extraction, trademarks). All
    third-party components stay download-only/user-provided (`redistributable: false`, enforced by a unit test); do not

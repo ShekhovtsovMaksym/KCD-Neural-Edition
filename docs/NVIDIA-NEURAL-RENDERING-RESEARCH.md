@@ -102,6 +102,64 @@ Desired pipeline: `CryEngine (DX11) → internal render resolution → Neural Re
   publicly releases the DLSS 5 NR runtime/SDK with clear redistribution and download terms and a supported DX11 route
   for KCD1 exists.
 
+## 6.2 OpenDLSS-NR — theoretical independent candidate for GeForce RTX 40/50 (checked 2027-01-02)
+
+**Status: research only, NOT integrated.** Recorded because the owner has both RTX 40-series and RTX 50-series
+hardware available on another PC for future experiments. Alpha.4 behaviour is unchanged: DLSS 5 Neural Rendering is
+not offered; `nvidia-dlssnr` stays `ManualAcquisitionRequired` (no URL) and `nvidia-nr-experimental` stays
+non-installable.
+
+### What OpenDLSS-NR is
+
+- Repository: <https://github.com/maanHimself/OpenDLSS-NR> — **MIT code** (checked 2027-01-02; ~1.1k stars, not
+  archived). No affiliation with NVIDIA.
+- A **clean-room Vulkan reimplementation** of the DLSS 5 Neural Rendering network (stated bit-exact against the
+  original build 310.8.0): 71-block Swin/ViT U-Net with global ViT, 141 MiB weights, FP8 (E4M3) activations with FP16
+  accumulation. It is a generative neural-rendering stage (not an upscaler): input is a rendered frame proxy + noise +
+  reprojected previous output + conditioning scalars; output is an RGB residual + temporal-blend logit.
+- **No NVIDIA code, DLLs or weights are included.** The user must supply the model weights (extracted from a copy the
+  user already has); the repository explicitly grants no rights under NVIDIA IP and puts responsibility for the weights'
+  licence on the user. This is the same kind of user-provided-weights grey zone as AMDNR/Mochi, not a legal clearance.
+- Requirements from the README: **Windows + NVIDIA Ada (RTX 40) or newer** with a driver exposing
+  `VK_KHR_cooperative_matrix`, `VK_NV_cooperative_matrix2`, `VK_EXT_shader_float8`, `VK_NV_cuda_kernel_launch`.
+  **RTX 30/20 and our RTX 3070 are not supported** (Ampere has no native FP8 tensor cores). Build uses MSVC 2022,
+  Python 3, CMake/Ninja/glslang/volk; the demo uses Filament.
+- Author's measurement (RTX 4070 SUPER, whole network per frame, minimum over 40 frames): 768×768 2.8 ms, 1920×1080
+  7.8 ms, 2560×1440 12.6 ms, 3840×2160 29.3 ms. The temporal path is implemented in the Filament demo, not in the
+  standalone `dlss5vk` single-frame tool.
+- What it is **not**: no DirectX 11/12 game hook, no OptiScaler/KCDDLSS integration, no DLSS Super Resolution
+  (a different network), no installer, no KCD test evidence, no official NVIDIA support.
+
+### Why it is only "theoretically yes"
+
+| Question | Assessment (2027-01-02) |
+|---|---|
+| GPU support | Requires RTX 40 (Ada) or RTX 50 (Blackwell) with FP8 + cooperative-matrix Vulkan extensions. Not usable on our RTX 3070; owner has RTX 40/50 hardware on another PC for experiments. |
+| Licence of code | MIT — compatible with this MIT project; attribution/NOTICE required if code is reused. |
+| Licence of weights | **Open / risky:** weights are NVIDIA-derived model data; no redistribution right; user-provided only, never downloaded/bundled/hosted; must be excluded from diagnostics; legal review needed (also patent exposure is not removed by clean-room code). |
+| Naming | Must NOT be presented as "NVIDIA DLSS 5" or official DLSS; if ever integrated, name it by its own project name (e.g. "OpenDLSS-NR experimental neural rendering") and label Experimental/Unverified. |
+| API / integration | Vulkan compute library + standalone tool + Filament demo. KCD1 is DX11; there is no DX11/DX12/Vulkan-interop hook, no KCDDLSS path and no game-engine integration. |
+| Data needed for quality | Neural rendering needs motion/history and conditioning inputs. KCD1 does not expose them to an external DLL; the OpenDLSS-NR demo patches Filament for per-object motion vectors. Without good motion vectors, an external capture would show ghosting/temporal instability. |
+| Feasible integration paths | (A) **After-upscaling external pass**: in-process ASI/overlay captures the DX11 backbuffer via DX11↔Vulkan external memory, runs OpenDLSS-NR in Vulkan, composites the result (heaviest: ~29 ms at 4K on RTX 4070 SUPER; ~8 ms at 1080p); needs a motion-vector/reprojection strategy. (B) **Before-upscaling pass** inside the game render pipeline: much harder, needs engine-level depth/motion/HUD integration and likely reverse engineering — not planned. (C) **Port kernels to DX12/HLSL compute** using the MIT source: large separate R&D effort. |
+| Performance | At 1080p the network alone is ~7.8 ms on RTX 4070 SUPER before capture/composite overhead; at 4K ~29.3 ms. Acceptable only as an optional experimental After-Upscaling mode on strong RTX 40/50 cards, never a default. |
+| Other "NVIDIA NR" projects | `lmxxf` RTX 30 port, OptiScaler-DLSSNR forks, DLSS 5 Autopilot, M0 Mod Menu, M0/NeuralScreen etc. either patch/use NVIDIA's `nvngx_dlssnr.dll` or are DX12/overlay hosts relying on NVIDIA binaries/weights. They are not clean independent analogues and remain rejected. |
+
+### Minimal future experiment plan (not started)
+
+1. **Standalone hardware check on the owner's RTX 40/50 PC:** build OpenDLSS-NR from the MIT source, supply the user's
+   own weights in the documented model-directory layout, run `dlss5vk` benchmark and the Filament demo; record GPU,
+   driver, Vulkan extensions, weights format compatibility and timings (no weights or NVIDIA DLLs in Git/artifacts).
+2. **Legal check:** counsel review of user-provided weights, NVIDIA terms/patents, naming and distribution model before
+   any public feature.
+3. **DX11→Vulkan interop prototype** outside the installer: capture a test DX11 swapchain into Vulkan shared textures,
+   run the network as an After-Upscaling pass, measure overhead and visual stability with/without motion vectors.
+4. **KCD1 proof-of-concept** on an isolated game copy: only if steps 1–3 show stable, license-clean results.
+5. **Only then** consider an opt-in experimental component/profile (user-provided weights only, no download, no
+   default, honest Experimental/Unverified label, excluded from diagnostics and artifacts).
+
+**Decision now:** keep DLSS 5 NR / NVIDIA neural rendering unsupported and uninstalled. OpenDLSS-NR is recorded as a
+theoretical RTX 40/50 research candidate only; no code, manifest entry, profile or release artifact changes in alpha.4.
+
 ## 7. References
 
 - NVIDIA/DLSS — https://github.com/NVIDIA/DLSS (v310.9.16, 2026-10-16)
@@ -112,5 +170,6 @@ Desired pipeline: `CryEngine (DX11) → internal render resolution → Neural Re
 - lmxxf AMD port — https://github.com/lmxxf/dlss5-on-amd-9070xt-porting (0.46.1, 2026-11-08, MIT)
 - **lmxxf Ampere port — https://github.com/lmxxf/DLSS5-RTX-3080-laptop (v0.4.0, 2026-11-01, MIT code; modified NVIDIA DLL in packages)**
 - wilsjo2 / Dagherbou / MatheusFerreiraS OptiScaler NR forks (GPL-3.0), checked 2026-12-29
-- KCDDLSS — https://github.com/qahtni/kcd1-dlss (v2.0.5, 2026-12-27, The Unlicense)
+- KCDDLSS - https://github.com/qahtni/kcd1-dlss (v2.0.5, 2026-12-27, The Unlicense)
+- **OpenDLSS-NR - https://github.com/maanHimself/OpenDLSS-NR (MIT code, Vulkan reimplementation, RTX 40/50 only, user-supplied weights; checked 2027-01-02, not integrated)**
 - Earlier private RTX 3070 DLSS SR/DLAA hardware runs (raw evidence is not part of this repository)
